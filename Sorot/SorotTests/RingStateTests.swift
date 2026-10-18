@@ -14,6 +14,22 @@ final class RingStateTests: XCTestCase {
         XCTAssertTrue(machine.isVisible(at: 10.2))
     }
 
+    func test_isVisibleArmedDelayBoundary() {
+        var machine = RingMachine()
+        machine.modifierDown(now: 0)
+        XCTAssertFalse(machine.isVisible(at: RingMachine.armedDelay - 0.001))
+        XCTAssertTrue(machine.isVisible(at: RingMachine.armedDelay))
+    }
+
+    func test_pointerMoveArmedDelayBoundary() {
+        var machine = RingMachine()
+        machine.modifierDown(now: 0)
+        machine.pointerMoved(hit: 1, now: RingMachine.armedDelay - 0.001)
+        XCTAssertNil(machine.highlightedIndex)
+        machine.pointerMoved(hit: 1, now: RingMachine.armedDelay)
+        XCTAssertEqual(machine.highlightedIndex, 1)
+    }
+
     func test_pointerMoveBeforeArmedDelayIsIgnored() {
         var machine = RingMachine()
         machine.modifierDown(now: 0)
