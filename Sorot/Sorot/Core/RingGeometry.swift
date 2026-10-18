@@ -5,7 +5,6 @@ struct RingGeometry {
     static let chipSize: CGFloat = 52
     static let deadZoneRadius: CGFloat = 56
     static let maxChips = 5
-    static let hitRadius: CGFloat = 48
     static let fadeInDuration: TimeInterval = 0.09
     static let armedDelay: TimeInterval = 0.12
     static let undoWindow: TimeInterval = 3.0
@@ -33,14 +32,23 @@ struct RingGeometry {
         let distance = (deltaX * deltaX + deltaY * deltaY).squareRoot()
         if distance < deadZoneRadius { return nil }
 
-        var best: (index: Int, distance: CGFloat)?
-        for (index, chip) in centres(count: count, around: center).enumerated() {
-            let offsetX = point.x - chip.x
-            let offsetY = point.y - chip.y
-            let chipDistance = (offsetX * offsetX + offsetY * offsetY).squareRoot()
-            if chipDistance <= hitRadius,
-               chipDistance < (best?.distance ?? .greatestFiniteMagnitude) {
-                best = (index, chipDistance)
+        let chips = centres(count: count, around: center)
+        guard !chips.isEmpty else { return nil }
+        if chips.count == 1 { return 0 }
+
+        // Angular selection, so aiming far past a chip outward still commits to it.
+        // The tolerance stops short of the midpoint between neighbours.
+        let step = 360.0 / Double(min(count, maxChips))
+        let tolerance = min(30.0, step / 2 - 1)
+        let pointerAngle = atan2(deltaY, deltaX) * 180 / .pi
+
+        var best: (index: Int, delta: Double)?
+        for (index, chip) in chips.enumerated() {
+            let chipAngle = atan2(chip.y - center.y, chip.x - center.x) * 180 / .pi
+            var delta = abs(pointerAngle - chipAngle).truncatingRemainder(dividingBy: 360)
+            if delta > 180 { delta = 360 - delta }
+            if delta <= tolerance, delta < (best?.delta ?? .greatestFiniteMagnitude) {
+                best = (index, delta)
             }
         }
         return best?.index
