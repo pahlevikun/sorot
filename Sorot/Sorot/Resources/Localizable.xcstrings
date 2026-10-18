@@ -1,0 +1,163 @@
+{
+  "sourceLanguage" : "id",
+  "strings" : {
+    "menu.settings" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Settings" } },
+        "id" : { "stringUnit" : { "state" : "translated", "value" : "Pengaturan" } }
+      }
+    },
+    "menu.accessibility" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Accessibility permission" } },
+        "id" : { "stringUnit" : { "state" : "translated", "value" : "Izin Aksesibilitas" } }
+      }
+    },
+    "menu.accessibility.missing" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Accessibility permission is off" } },
+        "id" : { "stringUnit" : { "state" : "translated", "value" : "Izin aksesibilitas belum aktif" } }
+      }
+    },
+    "menu.about" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "About Sorot" } },
+        "id" : { "stringUnit" : { "state" : "translated", "value" : "Tentang Sorot" } }
+      }
+    },
+    "menu.debugSelection" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Print selection" } },
+        "id" : { "stringUnit" : { "state" : "translated", "value" : "Cetak seleksi" } }
+      }
+    },
+    "menu.quit" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Quit" } },
+        "id" : { "stringUnit" : { "state" : "translated", "value" : "Keluar" } }
+      }
+    },
+    "settings.title" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Sorot settings" } },
+        "id" : { "stringUnit" : { "state" : "translated", "value" : "Pengaturan Sorot" } }
+      }
+    },
+    "settings.tab.general" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "General" } },
+        "id" : { "stringUnit" : { "state" : "translated", "value" : "Umum" } }
+      }
+    },
+    "settings.tab.tools" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Tools" } },
+        "id" : { "stringUnit" : { "state" : "translated", "value" : "Alat" } }
+      }
+    },
+    "settings.tab.about" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "About" } },
+        "id" : { "stringUnit" : { "state" : "translated", "value" : "Tentang" } }
+      }
+    },
+    "settings.hotkey.control" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Hold Control and Option" } },
+        "id" : { "stringUnit" : { "state" : "translated", "value" : "Tahan Control dan Option" } }
+      }
+    },
+    "settings.plainPress" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Show wheel without selection" } },
+        "id" : { "stringUnit" : { "state" : "translated", "value" : "Tampilkan roda tanpa seleksi" } }
+      }
+    },
+    "settings.launchAtLogin" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Launch at login" } },
+        "id" : { "stringUnit" : { "state" : "translated", "value" : "Buka saat login" } }
+      }
+    },
+    "settings.reset" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Reset defaults" } },
+        "id" : { "stringUnit" : { "state" : "translated", "value" : "Kembalikan default" } }
+      }
+    },
+    "settings.about.blurb" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Radial tools at the cursor. Offline, no account." } },
+        "id" : { "stringUnit" : { "state" : "translated", "value" : "Roda alat di kursor. Offline, tanpa akun." } }
+      }
+    },
+    "settings.about.repo" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Source on GitHub" } },
+        "id" : { "stringUnit" : { "state" : "translated", "value" : "Kode di GitHub" } }
+      }
+    },
+    "settings.accessibility.granted" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Accessibility allowed" } },
+        "id" : { "stringUnit" : { "state" : "translated", "value" : "Aksesibilitas diizinkan" } }
+      }
+    },
+    "settings.accessibility.request" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Allow accessibility" } },
+        "id" : { "stringUnit" : { "state" : "translated", "value" : "Izinkan aksesibilitas" } }
+      }
+    },
+    "toast.applied" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Applied" } },
+        "id" : { "stringUnit" : { "state" : "translated", "value" : "Diterapkan" } }
+      }
+    },
+    "toast.applied.hint" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Command Z within 3 seconds" } },
+        "id" : { "stringUnit" : { "state" : "translated", "value" : "Command Z dalam 3 detik" } }
+      }
+    },
+    "toast.copied" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Copied" } },
+        "id" : { "stringUnit" : { "state" : "translated", "value" : "Tersalin" } }
+      }
+    },
+    "toast.copied.hint" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Press Command V" } },
+        "id" : { "stringUnit" : { "state" : "translated", "value" : "tekan Command V" } }
+      }
+    },
+    "toast.failed" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Could not run tool" } },
+        "id" : { "stringUnit" : { "state" : "translated", "value" : "Alat gagal dijalankan" } }
+      }
+    },
+    "table.rowCount" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : { "stringUnit" : { "state" : "translated", "value" : "%lld row" } },
+              "other" : { "stringUnit" : { "state" : "translated", "value" : "%lld rows" } }
+            }
+          }
+        },
+        "id" : {
+          "variations" : {
+            "plural" : {
+              "other" : { "stringUnit" : { "state" : "translated", "value" : "%lld baris" } }
+            }
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}
