@@ -1,0 +1,13 @@
+name: Feature request
+description: Propose a tool or improvement
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Proposed idea

@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cache DerivedData
+        uses: actions/cache@v4
+        with:
+          path: ~/Library/Developer/Xcode/DerivedData
+          key: derived-${{ hashFiles('Sorot/Sorot.xcodeproj/project.pbxproj') }}
+      - name: Build
+        working-directory: Sorot
+        run: |
+          set -o pipefail
+          xcodebuild -scheme Sorot -destination 'platform=macOS' build 2>&1 | tee build.log
+          if grep -E 'warning:' build.log | grep -E 'Core/|Tools/' ; then
+            echo "Warnings in Core or Tools are not allowed"
+            exit 1
+          fi
+      - name: Test
+        working-directory: Sorot
+        run: |
+          xcodebuild test -scheme Sorot -destination 'platform=macOS' -only-testing:SorotTests
