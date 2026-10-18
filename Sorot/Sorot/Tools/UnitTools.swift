@@ -26,9 +26,9 @@ enum UnitTools {
         case "cm":
             return format(value / 2.54, unit: "inch")
         case "km":
-            return format(value * 0.621371, unit: "mi")
+            return format(roundTo(2, value * 0.621371), unit: "mi")
         case "mi", "mile":
-            return format(value / 0.621371, unit: "km")
+            return format(roundTo(2, value / 0.621371), unit: "km")
         case "c", "°c":
             return format(value * 9 / 5 + 32, unit: "°F", decimals: 0)
         case "f", "°f":
@@ -40,6 +40,11 @@ enum UnitTools {
         default:
             return nil
         }
+    }
+
+    private static func roundTo(_ decimals: Int, _ value: Double) -> Double {
+        let factor = pow(10.0, Double(decimals))
+        return (value * factor).rounded() / factor
     }
 
     private static func format(_ value: Double, unit: String, decimals: Int = 2) -> String {
