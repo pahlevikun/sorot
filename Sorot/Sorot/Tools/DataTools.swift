@@ -83,10 +83,12 @@ enum DataTools {
 
     private static func decodeBase64(_ string: String) -> String? {
         guard let data = decodeBase64Data(string),
-              let text = String(data: data, encoding: .utf8),
-              text.unicodeScalars.allSatisfy { !CharacterSet.controlCharacters.contains($0) || $0 == "\n" || $0 == "\t" }
+              let text = String(data: data, encoding: .utf8)
         else { return nil }
-        return text
+        let printable = text.unicodeScalars.allSatisfy { scalar in
+            !CharacterSet.controlCharacters.contains(scalar) || scalar == "\n" || scalar == "\t"
+        }
+        return printable ? text : nil
     }
 
     private static func decodeBase64Data(_ string: String) -> Data? {

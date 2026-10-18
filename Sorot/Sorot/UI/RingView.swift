@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct RingView: View {
-    let tools: [Tool]
+    let tools: [any Tool]
     let highlightedIndex: Int?
     let runningIndex: Int?
     let visible: Bool

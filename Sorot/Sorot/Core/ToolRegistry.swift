@@ -1,13 +1,13 @@
 import Foundation
 
 struct ToolRegistry {
-    let tools: [Tool]
+    let tools: [any Tool]
 
-    init(tools: [Tool]) {
+    init(tools: [any Tool]) {
         self.tools = tools
     }
 
-    func tools(for context: ContextSnapshot) -> [Tool] {
+    func tools(for context: ContextSnapshot) -> [any Tool] {
         let effective = effectiveContext(context)
         let available = tools.filter { $0.isAvailable(in: effective) }
         let sorted = available.sorted { lhs, rhs in

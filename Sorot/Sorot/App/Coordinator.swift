@@ -11,7 +11,7 @@ final class Coordinator {
     private let dragTracker = DragRegionTracker()
     private var ringMachine = RingMachine()
     private var registry: ToolRegistry
-    private var activeTools: [Tool] = []
+    private var activeTools: [any Tool] = []
     private var lastUndo: (original: String, toolID: String)?
     private var undoMonitor: Any?
     private var dragRect: CGRect?

@@ -3,9 +3,9 @@ import CoreGraphics
 struct RingGeometry {
     static let orbitRadius: CGFloat = 132
     static let chipSize: CGFloat = 52
-    static let hitRadius: CGFloat = 48
     static let deadZoneRadius: CGFloat = 56
     static let maxChips = 5
+    static let hitRadius: CGFloat = 48
     static let fadeInDuration: TimeInterval = 0.09
     static let armedDelay: TimeInterval = 0.12
     static let undoWindow: TimeInterval = 3.0

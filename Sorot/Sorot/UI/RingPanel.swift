@@ -29,7 +29,7 @@ final class RingOverlay {
     private var hosting: [CGDirectDisplayID: NSHostingView<RingView>] = [:]
     private var lastMarquee: CGRect?
 
-    func show(tools: [Tool], at cursor: CGPoint, on screen: NSScreen) {
+    func show(tools: [any Tool], at cursor: CGPoint, on screen: NSScreen) {
         let displayID = screen.displayID
         let panel = panel(for: displayID)
         let viewPoint = ScreenCoordinates.viewPoint(cursor, in: screen)
@@ -54,7 +54,7 @@ final class RingOverlay {
         phase: RingPhase,
         cursor: CGPoint,
         pointer: CGPoint,
-        tools: [Tool],
+        tools: [any Tool],
         highlighted: Int?,
         running: Int?,
         visible: Bool
@@ -112,7 +112,7 @@ final class RingOverlay {
     private func render(
         panel: OverlayPanel,
         displayID: CGDirectDisplayID,
-        tools: [Tool],
+        tools: [any Tool],
         center: CGPoint,
         pointer: CGPoint,
         screen: NSScreen,

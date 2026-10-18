@@ -46,9 +46,10 @@ enum TextTools {
     }
 
     static func sortLines(_ string: String) -> String {
-        string.split(separator: "\n", omittingEmptySubsequences: false).sorted {
-            $0.lexicographically($1) { $0 < $1 }
-        }.map(String.init).joined(separator: "\n")
+        string.split(separator: "\n", omittingEmptySubsequences: false)
+            .sorted { $0 < $1 }
+            .map(String.init)
+            .joined(separator: "\n")
     }
 
     static func uniqueLines(_ string: String) -> String {

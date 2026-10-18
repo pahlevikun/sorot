@@ -1,7 +1,7 @@
 import Foundation
 
 enum SorotTools {
-    static func all() -> [Tool] {
+    static func all() -> [any Tool] {
         [
             textTool(
                 id: "uppercase", titleKey: "tool.uppercase.title", symbol: "tool.uppercase",
