@@ -45,7 +45,7 @@ struct SettingsView: View {
 
     private var aboutTab: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Sorot 1.0.0")
+            Text(String(localized: "settings.about.version"))
                 .font(.title2)
             Text(String(localized: "settings.about.blurb"))
                 .foregroundStyle(DesignTokens.textMuted)

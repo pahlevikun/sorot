@@ -4,40 +4,40 @@ enum SorotTools {
     static func all() -> [Tool] {
         [
             textTool(
-                id: "uppercase", title: "HURUF BESAR", symbol: "tool.uppercase",
+                id: "uppercase", titleKey: "tool.uppercase.title", symbol: "tool.uppercase",
                 contexts: [.selection], transform: { .text(TextTools.uppercase($0)) }
             ),
             textTool(
-                id: "lowercase", title: "huruf kecil", symbol: "tool.lowercase",
+                id: "lowercase", titleKey: "tool.lowercase.title", symbol: "tool.lowercase",
                 contexts: [.selection], transform: { .text(TextTools.lowercase($0)) }
             ),
             textTool(
-                id: "titlecase", title: "Huruf Judul", symbol: "tool.titlecase",
+                id: "titlecase", titleKey: "tool.titlecase.title", symbol: "tool.titlecase",
                 contexts: [.selection], transform: { .text(TextTools.titleCase($0)) }
             ),
             textTool(
-                id: "slug", title: "Slug", symbol: "tool.slug",
+                id: "slug", titleKey: "tool.slug.title", symbol: "tool.slug",
                 contexts: [.selection], transform: { .text(TextTools.slug($0)) }
             ),
             textTool(
-                id: "copyplain", title: "Salin polos", symbol: "tool.copyplain",
+                id: "copyplain", titleKey: "tool.copyplain.title", symbol: "tool.copyplain",
                 contexts: [.selection, .none],
                 transform: { .clipboard(TextTools.stripFormatting($0)) }
             ),
             textTool(
-                id: "trimlines", title: "Rapikan baris", symbol: "tool.trimlines",
+                id: "trimlines", titleKey: "tool.trimlines.title", symbol: "tool.trimlines",
                 contexts: [.selection, .terminal], transform: { .text(TextTools.trimLines($0)) }
             ),
             textTool(
-                id: "sortlines", title: "Urutkan baris", symbol: "tool.sortlines",
+                id: "sortlines", titleKey: "tool.sortlines.title", symbol: "tool.sortlines",
                 contexts: [.selection, .terminal], transform: { .text(TextTools.sortLines($0)) }
             ),
             textTool(
-                id: "uniquelines", title: "Hapus duplikat", symbol: "tool.uniquelines",
+                id: "uniquelines", titleKey: "tool.uniquelines.title", symbol: "tool.uniquelines",
                 contexts: [.selection, .terminal], transform: { .text(TextTools.uniqueLines($0)) }
             ),
             textTool(
-                id: "base64", title: "Base64", symbol: "tool.base64",
+                id: "base64", titleKey: "tool.base64.title", symbol: "tool.base64",
                 contexts: [.selection, .none],
                 transform: { input in
                     guard let value = DataTools.base64Auto(input) else { return nil }
@@ -45,17 +45,17 @@ enum SorotTools {
                 }
             ),
             textTool(
-                id: "sha256", title: "SHA256", symbol: "tool.sha256",
+                id: "sha256", titleKey: "tool.sha256.title", symbol: "tool.sha256",
                 contexts: [.selection, .none],
                 transform: { .clipboard(DataTools.sha256($0)) }
             ),
             textTool(
-                id: "md5", title: "MD5", symbol: "tool.md5",
+                id: "md5", titleKey: "tool.md5.title", symbol: "tool.md5",
                 contexts: [.selection, .none],
                 transform: { .clipboard(DataTools.md5($0)) }
             ),
             textTool(
-                id: "prettyjson", title: "Rapi JSON", symbol: "tool.prettyjson",
+                id: "prettyjson", titleKey: "tool.prettyjson.title", symbol: "tool.prettyjson",
                 contexts: [.selection],
                 transform: { input in
                     guard let value = DataTools.prettyJSON(input) else { return nil }
@@ -63,7 +63,7 @@ enum SorotTools {
                 }
             ),
             textTool(
-                id: "minifyjson", title: "Rapat JSON", symbol: "tool.minifyjson",
+                id: "minifyjson", titleKey: "tool.minifyjson.title", symbol: "tool.minifyjson",
                 contexts: [.selection],
                 transform: { input in
                     guard let value = DataTools.minifyJSON(input) else { return nil }
@@ -71,11 +71,11 @@ enum SorotTools {
                 }
             ),
             textTool(
-                id: "urlencode", title: "Encode URL", symbol: "tool.urlencode",
+                id: "urlencode", titleKey: "tool.urlencode.title", symbol: "tool.urlencode",
                 contexts: [.selection], transform: { .text(DataTools.urlEncode($0)) }
             ),
             textTool(
-                id: "urldecode", title: "Decode URL", symbol: "tool.urldecode",
+                id: "urldecode", titleKey: "tool.urldecode.title", symbol: "tool.urldecode",
                 contexts: [.selection],
                 transform: { input in
                     guard let value = DataTools.urlDecode(input) else { return nil }
@@ -83,7 +83,7 @@ enum SorotTools {
                 }
             ),
             textTool(
-                id: "jwt", title: "Baca JWT", symbol: "tool.jwt",
+                id: "jwt", titleKey: "tool.jwt.title", symbol: "tool.jwt",
                 contexts: [.selection],
                 transform: { input in
                     guard let value = DataTools.decodeJWT(input) else { return nil }
@@ -91,7 +91,7 @@ enum SorotTools {
                 }
             ),
             textTool(
-                id: "unit", title: "Ubah satuan", symbol: "tool.unit",
+                id: "unit", titleKey: "tool.unit.title", symbol: "tool.unit",
                 contexts: [.selection],
                 transform: { input in
                     guard let value = UnitTools.convert(input) else { return nil }
@@ -99,7 +99,7 @@ enum SorotTools {
                 }
             ),
             textTool(
-                id: "timestamp", title: "Ubah waktu", symbol: "tool.timestamp",
+                id: "timestamp", titleKey: "tool.timestamp.title", symbol: "tool.timestamp",
                 contexts: [.selection],
                 transform: { input in
                     if let iso = DataTools.timestampToISO(input) { return .text(iso) }
@@ -108,12 +108,12 @@ enum SorotTools {
                 }
             ),
             textTool(
-                id: "tsv", title: "Salin TSV", symbol: "tool.tsv",
+                id: "tsv", titleKey: "tool.tsv.title", symbol: "tool.tsv",
                 contexts: [.region],
                 transform: { _ in nil }
             ),
             textTool(
-                id: "csv", title: "Salin CSV", symbol: "tool.csv",
+                id: "csv", titleKey: "tool.csv.title", symbol: "tool.csv",
                 contexts: [.region],
                 transform: { _ in nil }
             ),
@@ -122,14 +122,14 @@ enum SorotTools {
 
     private static func textTool(
         id: String,
-        title: String,
+        titleKey: String,
         symbol: String,
         contexts: Set<ContextSnapshot.KindKey>,
         transform: @escaping (String) -> ToolResult?
     ) -> Tool {
         AnyTool(
             id: id,
-            title: title,
+            titleKey: titleKey,
             symbol: symbol,
             kind: .instant,
             contexts: contexts,

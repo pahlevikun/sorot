@@ -23,7 +23,8 @@ protocol Tool: Identifiable {
 
 struct AnyTool: Tool {
     let id: String
-    let title: String
+    let titleKey: String
+    var title: String { String(localized: String.LocalizationValue(titleKey)) }
     let symbol: String
     let kind: ToolKind
     let contexts: Set<ContextSnapshot.KindKey>

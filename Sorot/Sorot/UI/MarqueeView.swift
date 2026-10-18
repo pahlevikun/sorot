@@ -14,7 +14,13 @@ struct MarqueeView: View {
                 .frame(width: rect.width, height: rect.height)
                 .overlay(alignment: .topLeading) { cornerDots }
                 .overlay(alignment: .bottomTrailing) {
-                    Text("\(Int(rect.width)) × \(Int(rect.height))")
+                    Text(
+                        String(
+                            format: String(localized: "ui.marquee.size"),
+                            Int(rect.width),
+                            Int(rect.height)
+                        )
+                    )
                         .font(.system(size: 10, design: .monospaced))
                         .foregroundStyle(DesignTokens.textMuted)
                         .padding(4)
