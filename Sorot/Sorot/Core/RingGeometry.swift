@@ -1,6 +1,5 @@
 import CoreGraphics
 
-/// Layout and hit testing for the radial tool wheel.
 struct RingGeometry {
     static let orbitRadius: CGFloat = 132
     static let chipSize: CGFloat = 52
