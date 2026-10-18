@@ -1,0 +1,12 @@
+.DS_Store
+DerivedData/
+build/
+*.xcuserstate
+xcuserdata/
+*.xccheckout
+.swiftpm/
+.env
+.env.*
+*.pem
+*.key
+*.mobileprovision
