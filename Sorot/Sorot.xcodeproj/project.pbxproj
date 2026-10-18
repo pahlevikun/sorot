@@ -1,0 +1,543 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		10DA629FC0954D7FBDACD99F /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 621F7F204DFE4BEE91DDDED3 /* AppDelegate.swift */; };
+		53F8C28B4BA84E7CA9BFF027 /* Coordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16CB2C9760074C5FA9C44237 /* Coordinator.swift */; };
+		861D78EECF6C48DA97969A15 /* SorotApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 857CEB3C109D455FA45BCADD /* SorotApp.swift */; };
+		8567A706EA4C4C57A3C3136D /* ToolCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFD1C69C6D184EA1A2699183 /* ToolCatalog.swift */; };
+		B3EE8C300B394C169DE93389 /* ContextSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 443C254CAA06405EA6A0B3E2 /* ContextSnapshot.swift */; };
+		C3AA7E0567C24B789A0B411E /* RingGeometry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A866C2A1B0543FC93CD5F04 /* RingGeometry.swift */; };
+		C1FBC25C367A4FBBA233D67A /* RingState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1950E1DE7AAA4200A163D0EA /* RingState.swift */; };
+		0D95628FC8334A65837449B0 /* TableShape.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F60805D2C1B459B9E4098C4 /* TableShape.swift */; };
+		62E0CDBEEB12405090EB60CF /* Tool.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A40DBCBB03B4263AB047633 /* Tool.swift */; };
+		D1F398A826E846738E8ED16C /* ToolRegistry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91A3639147CE4CC4B7AB9715 /* ToolRegistry.swift */; };
+		56A985220F184B4693E95236 /* AccessibilityBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = B52AA40C6C354FDA8DDA82D7 /* AccessibilityBridge.swift */; };
+		046D851FFE41465E9FACF43A /* CursorTracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8518F72FB80446E6BBE64533 /* CursorTracker.swift */; };
+		B654E16094D84FD0A7FF8193 /* DragRegionTracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FD5FE709C684066BE446D5C /* DragRegionTracker.swift */; };
+		FEF1920944FA457284F36002 /* ModifierMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D2F0E91377049EB876F0CFB /* ModifierMonitor.swift */; };
+		515BCA5086DB4D4AA9027EAC /* ClipboardService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3ACE371FE6D14DBFBD3AAA95 /* ClipboardService.swift */; };
+		B1625A36F8E947B4AF1B12C9 /* Logger.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABAC6494C5644ADDA5F82DB7 /* Logger.swift */; };
+		01274075C9DF44A081CC313D /* RegionCapturer.swift in Sources */ = {isa = PBXBuildFile; fileRef = CDD3B88528E846E49A664039 /* RegionCapturer.swift */; };
+		E78A96D582ED4D64AC02C3E3 /* SelectionReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8882B85D32C2457E8352C8A3 /* SelectionReader.swift */; };
+		00D26DEC6B1E4E2395EAD70F /* Settings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F07AB685F00418BA199EDF6 /* Settings.swift */; };
+		0B333A285FB24E8FBD285FA5 /* TextRecognizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E5790702CE7437C9DF5299A /* TextRecognizer.swift */; };
+		68463889F436455EA7A33C07 /* DataTools.swift in Sources */ = {isa = PBXBuildFile; fileRef = A97E2C073C564AFCA67C3AEE /* DataTools.swift */; };
+		F2EC7EEFBF444E12A0FEC067 /* TableTools.swift in Sources */ = {isa = PBXBuildFile; fileRef = BAE23B71E99D4928981ABB21 /* TableTools.swift */; };
+		F597A5E24E7D4A0FB5B9E659 /* TextTools.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FC2457B9783460E87FB1718 /* TextTools.swift */; };
+		77EEE783CE25471F9C532248 /* UnitTools.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8457CEDA5694C449D04B7F6 /* UnitTools.swift */; };
+		1563913F62F5402DAFC77AE3 /* BuddyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCEEEEE344B1402D9981F771 /* BuddyView.swift */; };
+		13BF2D464A0C4300BC233399 /* ChipView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 069FBDEED9AB41F090E58826 /* ChipView.swift */; };
+		B3390A394FDD4E5AB2324CC8 /* DesignTokens.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1650A32B9EA404ABB21A0F9 /* DesignTokens.swift */; };
+		3AC7736D91B34A99B3B524EF /* MarqueeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 168E7051ACA84BBD9C5D1646 /* MarqueeView.swift */; };
+		9B725B2CF740470B93772751 /* PreviewPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 912F4E19DAB247EAB2A9BF05 /* PreviewPanel.swift */; };
+		BC25B389AF264EE8B9EB2745 /* RingPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 252ADD319A44405E8B47EE04 /* RingPanel.swift */; };
+		141FB164525F4E4BB247ADC8 /* RingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 374B784918084C94A6E343CD /* RingView.swift */; };
+		72ECB22443D34DCEA2E01C86 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A6E41FB482B446CB883CA3A /* SettingsView.swift */; };
+		7EB21FE0F86A44EEB59B13C3 /* ToastView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF74931C913648D680197B32 /* ToastView.swift */; };
+		3F3C1609F2544805A0A8CBE7 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F92CB36A3ED546D6B93CADDE /* Assets.xcassets */; };
+		E7F61B24534F49E0A60DC1B9 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = E0CA46B1FA2847E5B0F865AF /* Localizable.xcstrings */; };
+		CE9B3C5239A14B54B6D7DB29 /* DataToolsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5083E6A0CFC945D0BFB5C43D /* DataToolsTests.swift */; };
+		6A28D5554F754977AADF3C08 /* RingGeometryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68CFC8AE9FBA46CFB1724537 /* RingGeometryTests.swift */; };
+		B6D8C16D04EA4C62A54A25A9 /* RingStateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35B91D728F504507BEC4F7C6 /* RingStateTests.swift */; };
+		8D025961605F4D3D8069EA09 /* TableShapeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7768004B3A6400BB48F502D /* TableShapeTests.swift */; };
+		9E8A952F67104314B40F30CC /* TextToolsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD1E445D79AC4AED846B824A /* TextToolsTests.swift */; };
+		AABAEB5E15CA474686C829F2 /* ToolRegistryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31BFF91006CD4592A53BEA4C /* ToolRegistryTests.swift */; };
+		05EDE8A89FC64B1A808557DD /* UnitToolsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BD1A1D50223474DB3AB5BDD /* UnitToolsTests.swift */; };
+		687BA654EE304D998DF3F9B6 /* LaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5661566D81A8402B9D75ECCF /* LaunchTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		FB2A5D0B8892434486749618 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 81FA1C5BE6204E5C9C2DA2EB /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 19EE268A87014EEEA665EF7E;
+			remoteInfo = Sorot;
+		};
+		0598D768B7744EC7A05A7EAA /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 81FA1C5BE6204E5C9C2DA2EB /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 19EE268A87014EEEA665EF7E;
+			remoteInfo = Sorot;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		E28402A87A724521B09386B1 /* Sorot.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Sorot.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		1BB296AD66204439B8225011 /* SorotTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SorotTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		BBC9FB0272224E339C9105C9 /* SorotUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SorotUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		F92CB36A3ED546D6B93CADDE /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		E0CA46B1FA2847E5B0F865AF /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		7F44BF4627D54BED8641A98E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		621F7F204DFE4BEE91DDDED3 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = Sorot/App/AppDelegate.swift; sourceTree = SOURCE_ROOT; };
+		16CB2C9760074C5FA9C44237 /* Coordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Coordinator.swift; path = Sorot/App/Coordinator.swift; sourceTree = SOURCE_ROOT; };
+		857CEB3C109D455FA45BCADD /* SorotApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SorotApp.swift; path = Sorot/App/SorotApp.swift; sourceTree = SOURCE_ROOT; };
+		DFD1C69C6D184EA1A2699183 /* ToolCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ToolCatalog.swift; path = Sorot/App/ToolCatalog.swift; sourceTree = SOURCE_ROOT; };
+		443C254CAA06405EA6A0B3E2 /* ContextSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ContextSnapshot.swift; path = Sorot/Core/ContextSnapshot.swift; sourceTree = SOURCE_ROOT; };
+		8A866C2A1B0543FC93CD5F04 /* RingGeometry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = RingGeometry.swift; path = Sorot/Core/RingGeometry.swift; sourceTree = SOURCE_ROOT; };
+		1950E1DE7AAA4200A163D0EA /* RingState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = RingState.swift; path = Sorot/Core/RingState.swift; sourceTree = SOURCE_ROOT; };
+		3F60805D2C1B459B9E4098C4 /* TableShape.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = TableShape.swift; path = Sorot/Core/TableShape.swift; sourceTree = SOURCE_ROOT; };
+		6A40DBCBB03B4263AB047633 /* Tool.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Tool.swift; path = Sorot/Core/Tool.swift; sourceTree = SOURCE_ROOT; };
+		91A3639147CE4CC4B7AB9715 /* ToolRegistry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ToolRegistry.swift; path = Sorot/Core/ToolRegistry.swift; sourceTree = SOURCE_ROOT; };
+		B52AA40C6C354FDA8DDA82D7 /* AccessibilityBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AccessibilityBridge.swift; path = Sorot/Input/AccessibilityBridge.swift; sourceTree = SOURCE_ROOT; };
+		8518F72FB80446E6BBE64533 /* CursorTracker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CursorTracker.swift; path = Sorot/Input/CursorTracker.swift; sourceTree = SOURCE_ROOT; };
+		0FD5FE709C684066BE446D5C /* DragRegionTracker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = DragRegionTracker.swift; path = Sorot/Input/DragRegionTracker.swift; sourceTree = SOURCE_ROOT; };
+		8D2F0E91377049EB876F0CFB /* ModifierMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ModifierMonitor.swift; path = Sorot/Input/ModifierMonitor.swift; sourceTree = SOURCE_ROOT; };
+		3ACE371FE6D14DBFBD3AAA95 /* ClipboardService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ClipboardService.swift; path = Sorot/Services/ClipboardService.swift; sourceTree = SOURCE_ROOT; };
+		ABAC6494C5644ADDA5F82DB7 /* Logger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Logger.swift; path = Sorot/Services/Logger.swift; sourceTree = SOURCE_ROOT; };
+		CDD3B88528E846E49A664039 /* RegionCapturer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = RegionCapturer.swift; path = Sorot/Services/RegionCapturer.swift; sourceTree = SOURCE_ROOT; };
+		8882B85D32C2457E8352C8A3 /* SelectionReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SelectionReader.swift; path = Sorot/Services/SelectionReader.swift; sourceTree = SOURCE_ROOT; };
+		5F07AB685F00418BA199EDF6 /* Settings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Settings.swift; path = Sorot/Services/Settings.swift; sourceTree = SOURCE_ROOT; };
+		5E5790702CE7437C9DF5299A /* TextRecognizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = TextRecognizer.swift; path = Sorot/Services/TextRecognizer.swift; sourceTree = SOURCE_ROOT; };
+		A97E2C073C564AFCA67C3AEE /* DataTools.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = DataTools.swift; path = Sorot/Tools/DataTools.swift; sourceTree = SOURCE_ROOT; };
+		BAE23B71E99D4928981ABB21 /* TableTools.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = TableTools.swift; path = Sorot/Tools/TableTools.swift; sourceTree = SOURCE_ROOT; };
+		7FC2457B9783460E87FB1718 /* TextTools.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = TextTools.swift; path = Sorot/Tools/TextTools.swift; sourceTree = SOURCE_ROOT; };
+		C8457CEDA5694C449D04B7F6 /* UnitTools.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = UnitTools.swift; path = Sorot/Tools/UnitTools.swift; sourceTree = SOURCE_ROOT; };
+		FCEEEEE344B1402D9981F771 /* BuddyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = BuddyView.swift; path = Sorot/UI/BuddyView.swift; sourceTree = SOURCE_ROOT; };
+		069FBDEED9AB41F090E58826 /* ChipView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ChipView.swift; path = Sorot/UI/ChipView.swift; sourceTree = SOURCE_ROOT; };
+		B1650A32B9EA404ABB21A0F9 /* DesignTokens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = DesignTokens.swift; path = Sorot/UI/DesignTokens.swift; sourceTree = SOURCE_ROOT; };
+		168E7051ACA84BBD9C5D1646 /* MarqueeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = MarqueeView.swift; path = Sorot/UI/MarqueeView.swift; sourceTree = SOURCE_ROOT; };
+		912F4E19DAB247EAB2A9BF05 /* PreviewPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = PreviewPanel.swift; path = Sorot/UI/PreviewPanel.swift; sourceTree = SOURCE_ROOT; };
+		252ADD319A44405E8B47EE04 /* RingPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = RingPanel.swift; path = Sorot/UI/RingPanel.swift; sourceTree = SOURCE_ROOT; };
+		374B784918084C94A6E343CD /* RingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = RingView.swift; path = Sorot/UI/RingView.swift; sourceTree = SOURCE_ROOT; };
+		9A6E41FB482B446CB883CA3A /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SettingsView.swift; path = Sorot/UI/SettingsView.swift; sourceTree = SOURCE_ROOT; };
+		BF74931C913648D680197B32 /* ToastView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ToastView.swift; path = Sorot/UI/ToastView.swift; sourceTree = SOURCE_ROOT; };
+		5083E6A0CFC945D0BFB5C43D /* DataToolsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = DataToolsTests.swift; path = SorotTests/DataToolsTests.swift; sourceTree = SOURCE_ROOT; };
+		68CFC8AE9FBA46CFB1724537 /* RingGeometryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = RingGeometryTests.swift; path = SorotTests/RingGeometryTests.swift; sourceTree = SOURCE_ROOT; };
+		35B91D728F504507BEC4F7C6 /* RingStateTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = RingStateTests.swift; path = SorotTests/RingStateTests.swift; sourceTree = SOURCE_ROOT; };
+		C7768004B3A6400BB48F502D /* TableShapeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = TableShapeTests.swift; path = SorotTests/TableShapeTests.swift; sourceTree = SOURCE_ROOT; };
+		FD1E445D79AC4AED846B824A /* TextToolsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = TextToolsTests.swift; path = SorotTests/TextToolsTests.swift; sourceTree = SOURCE_ROOT; };
+		31BFF91006CD4592A53BEA4C /* ToolRegistryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ToolRegistryTests.swift; path = SorotTests/ToolRegistryTests.swift; sourceTree = SOURCE_ROOT; };
+		6BD1A1D50223474DB3AB5BDD /* UnitToolsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = UnitToolsTests.swift; path = SorotTests/UnitToolsTests.swift; sourceTree = SOURCE_ROOT; };
+		5661566D81A8402B9D75ECCF /* LaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = LaunchTests.swift; path = SorotUITests/LaunchTests.swift; sourceTree = SOURCE_ROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		45501E86CDA340F7AEAE36BF /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5A6900485BCC4383AE314AA2 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		14F4BDE191EA4EA18BA65DEF /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		23A01986C31A4103A51D7A1E = {
+			isa = PBXGroup;
+			children = (
+				22E4E76D6D3444C9BA19AACC /* Sorot */,
+				A8C950647B334D268B5B8EFB /* SorotTests */,
+				5F87157A43BB4FE08571A876 /* SorotUITests */,
+				DED395D0A6C84BF2ACE43863 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		DED395D0A6C84BF2ACE43863 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				E28402A87A724521B09386B1 /* Sorot.app */,
+				1BB296AD66204439B8225011 /* SorotTests.xctest */,
+				BBC9FB0272224E339C9105C9 /* SorotUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		22E4E76D6D3444C9BA19AACC /* Sorot */ = {
+			isa = PBXGroup;
+			children = (
+				E0A3D2C7E302447F804BF2F1 /* Resources */,
+				7F44BF4627D54BED8641A98E /* Info.plist */,
+			);
+			path = Sorot;
+			sourceTree = "<group>";
+		};
+		E0A3D2C7E302447F804BF2F1 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				F92CB36A3ED546D6B93CADDE /* Assets.xcassets */,
+				E0CA46B1FA2847E5B0F865AF /* Localizable.xcstrings */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		A8C950647B334D268B5B8EFB /* SorotTests */ = {
+			isa = PBXGroup;
+			children = (
+				5083E6A0CFC945D0BFB5C43D /* DataToolsTests.swift */,
+				68CFC8AE9FBA46CFB1724537 /* RingGeometryTests.swift */,
+				35B91D728F504507BEC4F7C6 /* RingStateTests.swift */,
+				C7768004B3A6400BB48F502D /* TableShapeTests.swift */,
+				FD1E445D79AC4AED846B824A /* TextToolsTests.swift */,
+				31BFF91006CD4592A53BEA4C /* ToolRegistryTests.swift */,
+				6BD1A1D50223474DB3AB5BDD /* UnitToolsTests.swift */,
+			);
+			path = SorotTests;
+			sourceTree = "<group>";
+		};
+		5F87157A43BB4FE08571A876 /* SorotUITests */ = {
+			isa = PBXGroup;
+			children = (
+				5661566D81A8402B9D75ECCF /* LaunchTests.swift */,
+			);
+			path = SorotUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		19EE268A87014EEEA665EF7E /* Sorot */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 773654F4D0A3480FA6D37CD2;
+			buildPhases = (
+				1689AA34AFC74931BED90D92 /* Sources */,
+				45501E86CDA340F7AEAE36BF /* Frameworks */,
+				D4CECCF93F2C4D7B8C28750E /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Sorot;
+			productName = Sorot;
+			productReference = E28402A87A724521B09386B1 /* Sorot.app */;
+			productType = "com.apple.product-type.application";
+		};
+		55AC66ACCBAE47059C0651CB /* SorotTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 54FF4ACB83DC4C60A800F785;
+			buildPhases = (
+				954B8AB4B7504AAC831EA857 /* Sources */,
+				5A6900485BCC4383AE314AA2 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				551201F91C364EA6BF83B7C6 /* PBXTargetDependency */,
+			);
+			name = SorotTests;
+			productName = SorotTests;
+			productReference = 1BB296AD66204439B8225011 /* SorotTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		ABFBBCC86C6A4570BD39D24B /* SorotUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4548DF4C4CDF41E0AAF12B15;
+			buildPhases = (
+				43E95E39DCD747048BF0F55C /* Sources */,
+				14F4BDE191EA4EA18BA65DEF /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				85ECFA74F6C9452B9E2C0C8A /* PBXTargetDependency */,
+			);
+			name = SorotUITests;
+			productName = SorotUITests;
+			productReference = BBC9FB0272224E339C9105C9 /* SorotUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		81FA1C5BE6204E5C9C2DA2EB /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+			};
+			buildConfigurationList = 4C79051547C24F06B3E5E34B;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = id;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				id,
+				Base,
+			);
+			mainGroup = 23A01986C31A4103A51D7A1E;
+			productRefGroup = DED395D0A6C84BF2ACE43863 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				19EE268A87014EEEA665EF7E /* Sorot */,
+				55AC66ACCBAE47059C0651CB /* SorotTests */,
+				ABFBBCC86C6A4570BD39D24B /* SorotUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		D4CECCF93F2C4D7B8C28750E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3F3C1609F2544805A0A8CBE7 /* Assets.xcassets in Resources */,
+				E7F61B24534F49E0A60DC1B9 /* Localizable.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		1689AA34AFC74931BED90D92 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				10DA629FC0954D7FBDACD99F /* AppDelegate.swift in Sources */,
+				53F8C28B4BA84E7CA9BFF027 /* Coordinator.swift in Sources */,
+				861D78EECF6C48DA97969A15 /* SorotApp.swift in Sources */,
+				8567A706EA4C4C57A3C3136D /* ToolCatalog.swift in Sources */,
+				B3EE8C300B394C169DE93389 /* ContextSnapshot.swift in Sources */,
+				C3AA7E0567C24B789A0B411E /* RingGeometry.swift in Sources */,
+				C1FBC25C367A4FBBA233D67A /* RingState.swift in Sources */,
+				0D95628FC8334A65837449B0 /* TableShape.swift in Sources */,
+				62E0CDBEEB12405090EB60CF /* Tool.swift in Sources */,
+				D1F398A826E846738E8ED16C /* ToolRegistry.swift in Sources */,
+				56A985220F184B4693E95236 /* AccessibilityBridge.swift in Sources */,
+				046D851FFE41465E9FACF43A /* CursorTracker.swift in Sources */,
+				B654E16094D84FD0A7FF8193 /* DragRegionTracker.swift in Sources */,
+				FEF1920944FA457284F36002 /* ModifierMonitor.swift in Sources */,
+				515BCA5086DB4D4AA9027EAC /* ClipboardService.swift in Sources */,
+				B1625A36F8E947B4AF1B12C9 /* Logger.swift in Sources */,
+				01274075C9DF44A081CC313D /* RegionCapturer.swift in Sources */,
+				E78A96D582ED4D64AC02C3E3 /* SelectionReader.swift in Sources */,
+				00D26DEC6B1E4E2395EAD70F /* Settings.swift in Sources */,
+				0B333A285FB24E8FBD285FA5 /* TextRecognizer.swift in Sources */,
+				68463889F436455EA7A33C07 /* DataTools.swift in Sources */,
+				F2EC7EEFBF444E12A0FEC067 /* TableTools.swift in Sources */,
+				F597A5E24E7D4A0FB5B9E659 /* TextTools.swift in Sources */,
+				77EEE783CE25471F9C532248 /* UnitTools.swift in Sources */,
+				1563913F62F5402DAFC77AE3 /* BuddyView.swift in Sources */,
+				13BF2D464A0C4300BC233399 /* ChipView.swift in Sources */,
+				B3390A394FDD4E5AB2324CC8 /* DesignTokens.swift in Sources */,
+				3AC7736D91B34A99B3B524EF /* MarqueeView.swift in Sources */,
+				9B725B2CF740470B93772751 /* PreviewPanel.swift in Sources */,
+				BC25B389AF264EE8B9EB2745 /* RingPanel.swift in Sources */,
+				141FB164525F4E4BB247ADC8 /* RingView.swift in Sources */,
+				72ECB22443D34DCEA2E01C86 /* SettingsView.swift in Sources */,
+				7EB21FE0F86A44EEB59B13C3 /* ToastView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		954B8AB4B7504AAC831EA857 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CE9B3C5239A14B54B6D7DB29 /* DataToolsTests.swift in Sources */,
+				6A28D5554F754977AADF3C08 /* RingGeometryTests.swift in Sources */,
+				B6D8C16D04EA4C62A54A25A9 /* RingStateTests.swift in Sources */,
+				8D025961605F4D3D8069EA09 /* TableShapeTests.swift in Sources */,
+				9E8A952F67104314B40F30CC /* TextToolsTests.swift in Sources */,
+				AABAEB5E15CA474686C829F2 /* ToolRegistryTests.swift in Sources */,
+				05EDE8A89FC64B1A808557DD /* UnitToolsTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		43E95E39DCD747048BF0F55C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				687BA654EE304D998DF3F9B6 /* LaunchTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		551201F91C364EA6BF83B7C6 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 19EE268A87014EEEA665EF7E /* Sorot */;
+			targetProxy = FB2A5D0B8892434486749618 /* PBXContainerItemProxy */;
+		};
+		85ECFA74F6C9452B9E2C0C8A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 19EE268A87014EEEA665EF7E /* Sorot */;
+			targetProxy = 0598D768B7744EC7A05A7EAA /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		53ED41C7ABA34E61ACB3233A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		4F321A253F2C4407B31062B3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		DFB4B4B6DD324D5FB40DD408 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = "$(ARCHS_STANDARD)";
+				CODE_SIGN_IDENTITY = "-";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Sorot/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = id.pahlevikun.levidevstudio.sorot;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Debug;
+		};
+		B7A7511DF0AD4942879592CA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = "$(ARCHS_STANDARD)";
+				CODE_SIGN_IDENTITY = "-";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Sorot/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = id.pahlevikun.levidevstudio.sorot;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Release;
+		};
+		A0EFF5C3C7CE4307989F8100 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_IDENTITY = "-";
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = id.pahlevikun.levidevstudio.sorot.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 6.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Sorot.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Sorot";
+			};
+			name = Debug;
+		};
+		3D3EDC0FA6DA46CAA8C86162 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_IDENTITY = "-";
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = id.pahlevikun.levidevstudio.sorot.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 6.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Sorot.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Sorot";
+			};
+			name = Release;
+		};
+		7037A67285794C1F820A33B7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "-";
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = id.pahlevikun.levidevstudio.sorot.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 6.0;
+				TEST_TARGET_NAME = Sorot;
+			};
+			name = Debug;
+		};
+		EBEF4791306D4366AA82CDFC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "-";
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = id.pahlevikun.levidevstudio.sorot.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 6.0;
+				TEST_TARGET_NAME = Sorot;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		4C79051547C24F06B3E5E34B /* Build configuration list for PBXProject */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				53ED41C7ABA34E61ACB3233A /* Debug */,
+				4F321A253F2C4407B31062B3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		773654F4D0A3480FA6D37CD2 /* Build configuration list for PBXNativeTarget "Sorot" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DFB4B4B6DD324D5FB40DD408 /* Debug */,
+				B7A7511DF0AD4942879592CA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		54FF4ACB83DC4C60A800F785 /* Build configuration list for PBXNativeTarget "SorotTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A0EFF5C3C7CE4307989F8100 /* Debug */,
+				3D3EDC0FA6DA46CAA8C86162 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		4548DF4C4CDF41E0AAF12B15 /* Build configuration list for PBXNativeTarget "SorotUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7037A67285794C1F820A33B7 /* Debug */,
+				EBEF4791306D4366AA82CDFC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 81FA1C5BE6204E5C9C2DA2EB /* Project object */;
+}
