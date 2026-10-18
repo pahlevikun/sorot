@@ -27,7 +27,7 @@ struct RingView: View {
                     )
                     .position(point)
                 }
-                BuddyView(highlighted: highlightedIndex != nil, phaseOpacity: visible ? 1 : 0)
+                BuddyView(state: buddyState)
                     .position(buddyPoint)
                     .opacity(visible ? 1 : 0)
                     .animation(.easeOut(duration: RingGeometry.fadeInDuration), value: visible)
@@ -56,6 +56,13 @@ struct RingView: View {
     private func chipPoint(index: Int) -> CGPoint {
         let points = RingGeometry.centres(count: tools.count, around: center)
         return points[index]
+    }
+
+    private var buddyState: BuddyView.State {
+        if runningIndex != nil { return .running }
+        guard let highlightedIndex, highlightedIndex < tools.count else { return .idle }
+        let chip = chipPoint(index: highlightedIndex)
+        return .leaning(max(-1, min(1, (chip.x - center.x) / RingGeometry.orbitRadius)))
     }
 
     private var buddyPoint: CGPoint {
