@@ -17,6 +17,12 @@ cd Sorot
 xcodebuild -scheme Sorot -destination 'platform=macOS' build
 ```
 
+Unsigned release DMG (macOS only):
+
+```bash
+./scripts/build-dmg.sh
+```
+
 ## Run tests
 
 ```bash

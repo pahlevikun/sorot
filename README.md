@@ -18,7 +18,7 @@
 </p>
 
 - Tahan **Option**, roda muncul di kursor dengan maksimal lima alat yang cocok dengan konteks.
-- Arahkan ke chip, lihat pratinjau, lepas Option untuk menerapkan atau menyalin hasil.
+- Arahkan ke chip, lihat pratinjau, lepas Option pada chip untuk menerapkan atau menyalin hasil.
 - Seret region saat Option untuk menangkap tabel ke TSV dengan OCR di perangkat.
 
 ## Cara pasang
@@ -28,25 +28,25 @@
 3. Buka dari Applications. Klik **Buka** pada peringatan Gatekeeper (build belum ditandatangani).
 4. Izinkan **Accessibility** dan **Screen Recording** saat diminta.
 
-SHA-256 DMG (isi setelah build rilis di Mac):
+SHA-256 untuk `Sorot-1.0.0.dmg` (isi setelah build di Mac, lihat perintah di bawah):
 
 ```
-PENDING_MAC_BUILD
+FILL AFTER BUILD: jalankan ./scripts/build-dmg.sh di macOS dan tempel keluaran shasum di sini
 ```
 
 ## Cara pakai
 
 | Gestur | Hasil |
 |---|---|
-| Option + hover chip | Pratinjau transformasi |
-| Lepas Option pada chip | Terapkan atau salin |
-| Option singkat (&lt; 120 ms) | Tidak ada roda |
-| Option + seret region | Marquee dan TSV |
-| Command Z setelah toast | Urungkan edit |
+| Tahan Option, arahkan ke chip | Pratinjau transformasi setelah jeda 120 ms |
+| Lepas Option saat chip aktif | Terapkan ke seleksi atau salin ke clipboard |
+| Option singkat di bawah 120 ms | Tidak ada roda |
+| Option + seret region | Marquee dan salin TSV |
+| Command Z saat toast undo | Kembalikan teks asli jika edit in place berhasil |
 
 ## Tool yang tersedia
 
-| ID | Judul | Konteks |
+| ID | Judul (id) | Konteks |
 |---|---|---|
 | uppercase | HURUF BESAR | seleksi |
 | lowercase | huruf kecil | seleksi |
@@ -82,7 +82,22 @@ git clone https://github.com/pahlevikun/sorot.git
 cd sorot/Sorot
 xcodebuild -scheme Sorot -destination 'platform=macOS' build
 xcodebuild test -scheme Sorot -destination 'platform=macOS' -only-testing:SorotTests
-open build/Release/Sorot.app
+```
+
+DMG rilis (hanya macOS, menulis SHA-256 ke stdout):
+
+```bash
+cd sorot
+./scripts/build-dmg.sh
+```
+
+Artefak: `build/Sorot-1.0.0.dmg`. Salin baris `shasum` ke bagian Cara pasang di README dan ke `docs/releases/v1.0.0.md`.
+
+Regenerasi ikon dan glyph vektor:
+
+```bash
+python3 scripts/render_assets.py
+python3 scripts/render_glyphs.py
 ```
 
 ## Peta jalan
