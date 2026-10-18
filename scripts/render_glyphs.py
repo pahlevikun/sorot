@@ -8,7 +8,33 @@ built from five primitives: polyline, rect, circle, arc, and dot.
 import math
 import pathlib
 
-ROOT = pathlib.Path("/root/sorot/Sorot/Sorot/Resources/Assets.xcassets")
+ROOT = (
+    pathlib.Path(__file__).resolve().parent.parent
+    / "Sorot/Sorot/Resources/Assets.xcassets"
+)
+
+TOOL_IDS = [
+    "uppercase",
+    "lowercase",
+    "titlecase",
+    "slug",
+    "copyplain",
+    "trimlines",
+    "sortlines",
+    "uniquelines",
+    "base64",
+    "sha256",
+    "md5",
+    "prettyjson",
+    "minifyjson",
+    "urlencode",
+    "urldecode",
+    "jwt",
+    "unit",
+    "timestamp",
+    "tsv",
+    "csv",
+]
 
 
 def poly(*points):
@@ -166,13 +192,6 @@ GLYPHS = {
         poly((21.4, 10.4), (21.4, 13.4)),
         poly((21.4, 13.4), (20.0, 16.8)),
     ],
-    "color": [
-        poly((14.0, 4.4), (19.6, 10.0)),
-        poly((11.6, 6.8), (17.2, 12.4)),
-        poly((11.6, 6.8), (17.2, 12.4)),
-        rect(4.2, 11.6, 9.2, 9.2),
-        poly((8.8, 11.6), (8.8, 6.6)),
-    ],
 }
 
 MENUBAR = [
@@ -234,13 +253,27 @@ def imageset(name: str, paths, template: bool = False, folder: str = None):
 
 
 def main():
-    for name, paths in GLYPHS.items():
+    for name in TOOL_IDS:
+        paths = GLYPHS[name]
         imageset(f"tool.{name}", paths)
     imageset("MenuBarIcon", MENUBAR, template=True)
-    for d in sorted(ROOT.glob("tool.*.imageset")):
-        pdf = next(d.glob("*.pdf"))
+
+    allowed = {f"tool.{tool_id}" for tool_id in TOOL_IDS} | {"MenuBarIcon"}
+    for d in ROOT.glob("*.imageset"):
+        if d.name.removesuffix(".imageset") not in allowed:
+            import shutil
+            shutil.rmtree(d)
+
+    for tool_id in TOOL_IDS:
+        d = ROOT / f"tool.{tool_id}.imageset"
+        pdf = d / f"tool.{tool_id}.pdf"
+        assert pdf.is_file(), pdf
         assert pdf.read_bytes().startswith(b"%PDF"), pdf
-    print(f"{len(GLYPHS)} tool glyphs, 1 menu bar mark")
+        assert pdf.name in (d / "Contents.json").read_text()
+
+    menubar = ROOT / "MenuBarIcon.imageset"
+    assert (menubar / "MenuBarIcon.pdf").is_file()
+    print(f"{len(TOOL_IDS)} tool glyphs, 1 menu bar mark")
 
 
 if __name__ == "__main__":
