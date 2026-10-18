@@ -10,10 +10,12 @@ struct ToolRegistry {
     func tools(for context: ContextSnapshot) -> [any Tool] {
         let effective = effectiveContext(context)
         let available = tools.filter { $0.isAvailable(in: effective) }
-        let sorted = available.sorted { lhs, rhs in
-            if lhs.kind == rhs.kind { return lhs.id < rhs.id }
-            return lhs.kind == .instant && rhs.kind == .ai
-        }
+        let sorted = available.enumerated()
+            .sorted { lhs, rhs in
+                if lhs.element.kind == rhs.element.kind { return lhs.offset < rhs.offset }
+                return lhs.element.kind == .instant && rhs.element.kind == .ai
+            }
+            .map(\.element)
         return Array(sorted.prefix(RingGeometry.maxChips))
     }
 

@@ -15,7 +15,7 @@ private struct FakeTool: Tool {
 }
 
 final class ToolRegistryTests: XCTestCase {
-    let tools: [Tool] = [
+    let tools: [any Tool] = [
         FakeTool(id: "fix", kind: .ai, contexts: [.selection]),
         FakeTool(id: "copy", kind: .instant, contexts: [.selection]),
         FakeTool(id: "base64", kind: .instant, contexts: [.selection]),
