@@ -21,8 +21,9 @@ jobs:
         run: |
           set -o pipefail
           xcodebuild -scheme Sorot -destination 'platform=macOS' build 2>&1 | tee build.log
-          if grep -E 'warning:' build.log | grep -E 'Core/|Tools/' ; then
+          if grep -E 'warning:' build.log | grep -qE 'Core/|Tools/'; then
             echo "Warnings in Core or Tools are not allowed"
+            grep -E 'warning:' build.log | grep -E 'Core/|Tools/'
             exit 1
           fi
       - name: Test
