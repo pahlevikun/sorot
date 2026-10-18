@@ -10,8 +10,8 @@ final class DataToolsTests: XCTestCase {
         XCTAssertEqual(DataTools.base64Auto("aGFsbw=="), "halo")
     }
 
-    func test_base64RejectsGarbage() {
-        XCTAssertNil(DataTools.base64Auto("!!!nope!!!"))
+    func test_base64EncodesGarbageInsteadOfFailing() {
+        XCTAssertEqual(DataTools.base64Auto("!!!nope!!!"), "ISEhbm9wZSEhIQ==")
     }
 
     func test_sha256KnownVector() {

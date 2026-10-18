@@ -3,10 +3,19 @@ import Foundation
 
 enum DataTools {
     static func base64Auto(_ string: String) -> String? {
-        if looksLikeBase64(string), let decoded = decodeBase64(string) {
+        // Decode first so a pasted token turns back into text. A short word
+        // that happens to be valid base64 stays a word.
+        if looksLikeBase64(string), !looksLikePlainWord(string), let decoded = decodeBase64(string) {
             return decoded
         }
         return string.data(using: .utf8)?.base64EncodedString()
+    }
+
+    private static func looksLikePlainWord(_ string: String) -> Bool {
+        let trimmed = string.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard trimmed.count % 4 == 0, !trimmed.contains("=") else { return false }
+        return trimmed.unicodeScalars.allSatisfy { CharacterSet.letters.contains($0) }
+            && trimmed.count <= 8
     }
 
     static func sha256(_ string: String) -> String {
