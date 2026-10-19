@@ -51,8 +51,12 @@ def icon_page(size):
     ).format(s=size, bg=SURFACE, r=radius, svg=svg)
 
 
+BUDDY_CENTRE = 50.0
+BUDDY_GAP = 41.0  # RingGeometry.buddyInset 26 + half of 30
+
+
 def buddy(state, lean=0.0):
-    """One buddy frame in a 30x30 pt box, drawn in pt units."""
+    """One buddy frame on a 90x90 unit canvas, with the real 41 pt pointer gap."""
     running = state == "running"
     if state == "breathe":
         scale, alpha = 1.05, 0.55
@@ -70,13 +74,15 @@ def buddy(state, lean=0.0):
             'transform="rotate(150 0 0)"/>'
         ).format(a=ACCENT)
 
+    cx = BUDDY_CENTRE + lean * 2.4
+    cy = BUDDY_CENTRE + lean * 0.9
     return (
         '<g transform="translate({dx} {dy}) rotate({rot} {cx} {cy})">'
         '<circle cx="{cx}" cy="{cy}" r="13" fill="{a}" opacity="{ho}" filter="url(#soft)"/>'
         '<g transform="translate({cx} {cy}) scale({sc})">'
         '<circle cx="0" cy="0" r="{cr}" fill="{a}"/>'
         "{ring}</g></g>"
-    ).format(cx=round(15 + lean * 2.4, 2), cy=round(15 + lean * 0.9, 2),
+    ).format(cx=round(cx, 2), cy=round(cy, 2),
              dx=round(lean * 2.4, 2), dy=round(lean * 0.9, 2),
              rot=round(lean * 4, 2), a=ACCENT, ho=round(alpha * 0.14, 3),
              sc=scale, cr=round(core / 2, 2), ring=ring)
@@ -92,36 +98,38 @@ def buddy_html():
     ]
     cells = []
     for label, frame, lean in states:
-        pointer_x = 9.5
+        offset = BUDDY_GAP / (2 ** 0.5)
+        pointer_x = round(BUDDY_CENTRE - offset, 2)
+        pointer_y = round(BUDDY_CENTRE - offset, 2)
         cells.append(
             '<div class="cell"><div class="pair">'
-            '<svg width="118" height="118" viewBox="1 1 28 28">'
-            '<g transform="translate({px} 13) scale(0.58)">{ptr}</g>{frame}</svg>'
-            '<svg class="zoom" width="146" height="146" viewBox="3.2 3.2 23.6 23.6">'
-            '<g transform="translate({px} 13) scale(0.58)">{ptr}</g>{frame}</svg>'
+            '<svg width="118" height="118" viewBox="9 9 68 68">'
+            '<g transform="translate({px} {py}) scale(1.5)">{ptr}</g>{frame}</svg>'
+            '<svg class="zoom" width="146" height="146" viewBox="9 9 68 68">'
+            '<g transform="translate({px} {py}) scale(1.5)">{ptr}</g>{frame}</svg>'
             '</div><span class="lbl">{label}</span></div>'.format(
-                px=pointer_x, ptr=POINTER, frame=frame, label=label))
+                px=pointer_x, py=pointer_y, ptr=POINTER, frame=frame, label=label))
 
     return """<!doctype html><html><body>
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
-  body{width:1100px;background:#0d1014;color:#e6e9ee;
+  body{width:1146px;background:#0d1014;color:#e6e9ee;
     font-family:-apple-system,"Inter",system-ui,sans-serif;padding:30px}
   h1{font-size:12px;letter-spacing:.17em;text-transform:uppercase;color:#5d646f;
     font-weight:500;margin-bottom:7px}
-  p.note{font-size:11px;color:#48505a;margin-bottom:20px;line-height:1.55;max-width:920px}
+  p.note{font-size:11px;color:#48505a;margin-bottom:20px;line-height:1.55;max-width:980px}
   .row{display:flex;gap:12px;align-items:flex-start}
   .cell{background:__SURFACE__;border:1px solid #2a2f37;border-radius:14px;
     padding:12px 10px 10px;width:200px;text-align:center}
   .pair{display:flex;align-items:center;justify-content:center;gap:4px}
-  .zoom{background:#0b0e11;border-radius:8px}
+  .zoom{background:#0b0e11;border-radius:8px;outline:1px solid #20262d}
   .lbl{display:block;margin-top:9px;font-size:10.5px;color:#8b939f;line-height:1.35}
 </style>
 <svg width="0" height="0"><defs>
   <filter id="soft"><feGaussianBlur stdDeviation="1.7"/></filter>
 </defs></svg>
 <h1>Buddy, five states</h1>
-<p class="note">Left of each card: real size at 1x. Right: 6x zoom. The white arrow is the real macOS pointer, drawn for scale. The buddy hides until Option is held.</p>
+<p class="note">Left of each card: real size at 1x. Right: zoom. The white arrow is the real macOS pointer. The buddy keeps a 26 pt clear gap from the pointer at every lean, so it never covers the cursor or the text underneath.</p>
 <div class="row">__CELLS__</div>
 </body></html>""".replace("__SURFACE__", SURFACE).replace("__CELLS__", "".join(cells))
 
@@ -134,7 +142,7 @@ def render_buddy_sheet():
         subprocess.run(
             [CHROME, "--headless=new", "--disable-gpu", "--no-sandbox",
              "--hide-scrollbars", "--force-device-scale-factor=2",
-             "--window-size=1060,340", "--screenshot={0}".format(target),
+             "--window-size=1146,340", "--screenshot={0}".format(target),
              "file://{0}".format(page)],
             capture_output=True, check=True)
         return target
@@ -175,7 +183,7 @@ def render_icon_sheet():
         page.write_text("""<!doctype html><html><body>
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
-  body{width:1100px;background:#0d1014;color:#e6e9ee;
+  body{width:1146px;background:#0d1014;color:#e6e9ee;
     font-family:-apple-system,"Inter",system-ui,sans-serif;padding:30px}
   h1{font-size:12px;letter-spacing:.17em;text-transform:uppercase;color:#5d646f;
     font-weight:500;margin-bottom:7px}

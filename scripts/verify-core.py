@@ -53,7 +53,7 @@ extension String {
 # A minimal SHA-256 and MD5 so DataTools compiles without CryptoKit.
 CRYPTO_SHIM = pathlib.Path(__file__).resolve().parent / "crypto_shim.swift"
 
-RUNNER_HEAD = """import Foundation
+RUNNER_HEAD = r"""import Foundation
 
 var failures = 0
 var checks = 0
@@ -75,7 +75,27 @@ func eqTrue(_ got: Bool, _ label: String = "") {
 
 func eqFalse(_ got: Bool, _ label: String = "") {
     checks += 1
-    if got { failures += 1; print("FAIL \\(label): expected false") }
+    if got { failures += 1; print("FAIL \(label): expected false") }
+}
+
+func gt<T: Comparable>(_ lhs: T, _ rhs: T, _ label: String = "") {
+    checks += 1
+    if !(lhs > rhs) { failures += 1; print("FAIL \(label): \(lhs) !> \(rhs)") }
+}
+
+func lt<T: Comparable>(_ lhs: T, _ rhs: T, _ label: String = "") {
+    checks += 1
+    if !(lhs < rhs) { failures += 1; print("FAIL \(label): \(lhs) !< \(rhs)") }
+}
+
+func gte<T: Comparable>(_ lhs: T, _ rhs: T, _ label: String = "") {
+    checks += 1
+    if !(lhs >= rhs) { failures += 1; print("FAIL \(label): \(lhs) !>= \(rhs)") }
+}
+
+func lte<T: Comparable>(_ lhs: T, _ rhs: T, _ label: String = "") {
+    checks += 1
+    if !(lhs <= rhs) { failures += 1; print("FAIL \(label): \(lhs) !<= \(rhs)") }
 }
 """
 
@@ -105,6 +125,10 @@ def build_runner(test_files) -> str:
             body = body[:-1]
         body = re.sub(r"func (test_\w+)\(\) \{", r"func \1_() {", body)
         body = body.replace("XCTAssertEqual(", "eq(")
+        body = body.replace("XCTAssertGreaterThanOrEqual(", "gte(")
+        body = body.replace("XCTAssertLessThanOrEqual(", "lte(")
+        body = body.replace("XCTAssertGreaterThan(", "gt(")
+        body = body.replace("XCTAssertLessThan(", "lt(")
         body = body.replace("XCTAssertNil(", "nilCheck(")
         body = body.replace("XCTAssertTrue(", "eqTrue(")
         body = body.replace("XCTAssertFalse(", "eqFalse(")
