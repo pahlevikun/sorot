@@ -43,6 +43,7 @@ final class RingOverlay {
             visible: true,
             highlighted: nil,
             running: nil,
+            chosen: nil,
             marquee: lastMarquee
         )
         position(panel: panel, on: screen)
@@ -57,6 +58,7 @@ final class RingOverlay {
         tools: [any Tool],
         highlighted: Int?,
         running: Int?,
+        chosen: Int?,
         visible: Bool
     ) {
         guard let screen = ScreenCoordinates.screen(for: cursor) else { return }
@@ -74,6 +76,7 @@ final class RingOverlay {
             visible: visible && phase != .idle,
             highlighted: highlighted,
             running: running,
+            chosen: chosen,
             marquee: lastMarquee
         )
         position(panel: panel, on: screen)
@@ -119,12 +122,14 @@ final class RingOverlay {
         visible: Bool,
         highlighted: Int?,
         running: Int?,
+        chosen: Int?,
         marquee: CGRect?
     ) {
         let view = RingView(
             tools: tools,
             highlightedIndex: highlighted,
             runningIndex: running,
+            chosenIndex: chosen,
             visible: visible,
             center: center,
             pointer: pointer,

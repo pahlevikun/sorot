@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		AB8F172E8CBFB8C2C5074229 /* RingCommitTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4437CA4D41D6DC95D5122C0F /* RingCommitTests.swift */; };
+		9667A11F775E9780A66607CF /* RingCommit.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56AC53867D2393EF981A00DD /* RingCommit.swift */; };
 		822AFCD94E378E0691573D7A /* RingBloomTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AC4112848F9116BCD871FCC /* RingBloomTests.swift */; };
 		B741C8D775081F4B2ED8B9DC /* BuddyPlacementTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5964EF5AE66415DA0752645 /* BuddyPlacementTests.swift */; };
 		10DA629FC0954D7FBDACD99F /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 621F7F204DFE4BEE91DDDED3 /* AppDelegate.swift */; };
@@ -72,6 +74,8 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		4437CA4D41D6DC95D5122C0F /* RingCommitTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RingCommitTests.swift; sourceTree = "<group>"; };
+		56AC53867D2393EF981A00DD /* RingCommit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RingCommit.swift; sourceTree = "<group>"; };
 		8AC4112848F9116BCD871FCC /* RingBloomTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RingBloomTests.swift; sourceTree = "<group>"; };
 		E5964EF5AE66415DA0752645 /* BuddyPlacementTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BuddyPlacementTests.swift; sourceTree = "<group>"; };
 		E28402A87A724521B09386B1 /* Sorot.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Sorot.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -198,6 +202,8 @@
 				6BD1A1D50223474DB3AB5BDD /* UnitToolsTests.swift */,
 				E5964EF5AE66415DA0752645 /* BuddyPlacementTests.swift */,
 				8AC4112848F9116BCD871FCC /* RingBloomTests.swift */,
+				56AC53867D2393EF981A00DD /* RingCommit.swift */,
+				4437CA4D41D6DC95D5122C0F /* RingCommitTests.swift */,
 			);
 			path = SorotTests;
 			sourceTree = "<group>";
@@ -345,6 +351,7 @@
 				141FB164525F4E4BB247ADC8 /* RingView.swift in Sources */,
 				72ECB22443D34DCEA2E01C86 /* SettingsView.swift in Sources */,
 				7EB21FE0F86A44EEB59B13C3 /* ToastView.swift in Sources */,
+				9667A11F775E9780A66607CF /* RingCommit.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -361,6 +368,7 @@
 				05EDE8A89FC64B1A808557DD /* UnitToolsTests.swift in Sources */,
 				B741C8D775081F4B2ED8B9DC /* BuddyPlacementTests.swift in Sources */,
 				822AFCD94E378E0691573D7A /* RingBloomTests.swift in Sources */,
+				AB8F172E8CBFB8C2C5074229 /* RingCommitTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

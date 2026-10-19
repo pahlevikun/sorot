@@ -4,6 +4,7 @@ struct RingView: View {
     let tools: [any Tool]
     let highlightedIndex: Int?
     let runningIndex: Int?
+    let chosenIndex: Int?
     let visible: Bool
     let center: CGPoint
     let pointer: CGPoint
@@ -11,6 +12,9 @@ struct RingView: View {
     let marquee: CGRect?
 
     @State private var bloom: CGFloat = 0
+    @State private var commit: CGFloat = 0
+
+    private var isCommitting: Bool { chosenIndex != nil }
 
     var body: some View {
         ZStack {
@@ -27,25 +31,48 @@ struct RingView: View {
                         highlightedOpacity: opacity(for: index, state: .highlighted),
                         runningOpacity: opacity(for: index, state: .running)
                     )
-                    .scaleEffect(bloom)
+                    .scaleEffect(chipScale(index: index))
                     .position(bloomed(point))
+                    .opacity(chipOpacity(index: index))
                 }
                 BuddyView(state: buddyState)
                     .position(bloomed(buddyPoint))
-                    .opacity(visible ? 1 : 0)
+                    .opacity(visible && !isCommitting ? 1 : 0)
                     .animation(.easeOut(duration: RingGeometry.fadeInDuration), value: visible)
             }
         }
         .frame(width: screenSize.width, height: screenSize.height)
         .onChange(of: visible) { _, shown in
             bloom = shown ? 0 : 1
+            commit = 0
             guard shown else { return }
             withAnimation(.spring(response: 0.30, dampingFraction: 0.74)) { bloom = 1 }
+        }
+        .onChange(of: chosenIndex) { _, chosen in
+            commit = 0
+            guard chosen != nil else { return }
+            withAnimation(.easeInOut(duration: RingCommit.collapseDuration)) { commit = 1 }
         }
     }
 
     private func bloomed(_ point: CGPoint) -> CGPoint {
-        RingGeometry.bloomed(point, from: center, bloom: bloom)
+        let effective = isCommitting
+            ? RingCommit.collapseBloom(from: bloom, progress: commit)
+            : bloom
+        return RingGeometry.bloomed(point, from: center, bloom: effective)
+    }
+
+    /// The chosen chip lifts and then shrinks to nothing while the rest of the
+    /// wheel contracts toward the pointer.
+    private func chipScale(index: Int) -> CGFloat {
+        let base = isCommitting ? RingCommit.collapseBloom(from: bloom, progress: commit) : bloom
+        guard index == chosenIndex else { return base }
+        return base * RingCommit.chosenScale(progress: commit)
+    }
+
+    private func chipOpacity(index: Int) -> Double {
+        guard isCommitting, index != chosenIndex else { return 1 }
+        return RingCommit.othersOpacity(progress: commit)
     }
 
     private enum ChipVisualState {

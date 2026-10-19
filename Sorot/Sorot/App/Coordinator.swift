@@ -10,6 +10,7 @@ final class Coordinator {
     private let toastOverlay = ToastOverlay()
     private let dragTracker = DragRegionTracker()
     private var ringMachine = RingMachine()
+    private var committedIndex: Int?
     private var registry: ToolRegistry
     private var activeTools: [any Tool] = []
     private var lastUndo: (original: String, toolID: String)?
@@ -46,6 +47,7 @@ final class Coordinator {
     private func handleModifier(_ event: ModifierMonitor.Event) {
         switch event {
         case .armed:
+            committedIndex = nil
             ringMachine.modifierDown(now: now)
             ringAnchor = NSEvent.mouseLocation
             let context = SelectionReader.snapshot(plainPress: AppSettings.plainPressEnabled)
@@ -61,10 +63,17 @@ final class Coordinator {
                 runHighlightedTool()
             }
             ringMachine.modifierUp(now: now)
-            ringAnchor = nil
             stopTracking()
-            ringOverlay.hide()
             previewOverlay.hide()
+            let ringWasRunning = committedIndex != nil
+            DispatchQueue.main.asyncAfter(
+                deadline: .now() + (ringWasRunning ? RingCommit.dismissedDelay : 0)
+            ) { [weak self] in
+                guard let self else { return }
+                self.ringAnchor = nil
+                self.ringOverlay.hide()
+                self.committedIndex = nil
+            }
         case .dragBegan:
             dragTracker.begin(at: NSEvent.mouseLocation)
         case .dragEnded:
@@ -100,6 +109,10 @@ final class Coordinator {
             if case .running = ringMachine.phase { return ringMachine.highlightedIndex }
             return nil
         }()
+        let chosenIndex: Int? = {
+            if case .done = ringMachine.phase { return committedIndex }
+            return nil
+        }()
         ringOverlay.update(
             phase: ringMachine.phase,
             cursor: anchor,
@@ -107,6 +120,7 @@ final class Coordinator {
             tools: activeTools,
             highlighted: ringMachine.highlightedIndex,
             running: runningIndex,
+            chosen: chosenIndex,
             visible: ringMachine.isVisible(at: now)
         )
         updatePreview(hit: hit)
@@ -132,6 +146,7 @@ final class Coordinator {
 
     private func runHighlightedTool() {
         guard let index = ringMachine.highlightedIndex, index < activeTools.count else { return }
+        committedIndex = index
         let tool = activeTools[index]
         ringMachine.started(toolID: tool.id)
         guard let result = tool.run(on: selectionSnapshot) else {
