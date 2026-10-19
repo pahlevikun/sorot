@@ -31,8 +31,8 @@ struct BuddyView: View {
         }
         .frame(width: 30, height: 30)
         .scaleEffect(isRunning ? 0.86 : 1 + breath * 0.05)
-        .rotationEffect(.degrees(Double(lean) * 0.12))
-        .offset(x: lean * 0.9, y: lean * 0.35)
+        .rotationEffect(.degrees(Double(lean) * 4))
+        .offset(x: lean * 2.4, y: lean * 0.9)
         .animation(.spring(response: 0.34, dampingFraction: 0.72), value: lean)
         .animation(.spring(response: 0.22, dampingFraction: 0.8), value: isRunning)
         .onAppear(perform: startBreathing)
