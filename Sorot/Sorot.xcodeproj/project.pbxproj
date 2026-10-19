@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		B741C8D775081F4B2ED8B9DC /* BuddyPlacementTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5964EF5AE66415DA0752645 /* BuddyPlacementTests.swift */; };
 		10DA629FC0954D7FBDACD99F /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 621F7F204DFE4BEE91DDDED3 /* AppDelegate.swift */; };
 		53F8C28B4BA84E7CA9BFF027 /* Coordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16CB2C9760074C5FA9C44237 /* Coordinator.swift */; };
 		861D78EECF6C48DA97969A15 /* SorotApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 857CEB3C109D455FA45BCADD /* SorotApp.swift */; };
@@ -70,6 +71,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		E5964EF5AE66415DA0752645 /* BuddyPlacementTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BuddyPlacementTests.swift; sourceTree = "<group>"; };
 		E28402A87A724521B09386B1 /* Sorot.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Sorot.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		1BB296AD66204439B8225011 /* SorotTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SorotTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		BBC9FB0272224E339C9105C9 /* SorotUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SorotUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -192,6 +194,7 @@
 				FD1E445D79AC4AED846B824A /* TextToolsTests.swift */,
 				31BFF91006CD4592A53BEA4C /* ToolRegistryTests.swift */,
 				6BD1A1D50223474DB3AB5BDD /* UnitToolsTests.swift */,
+				E5964EF5AE66415DA0752645 /* BuddyPlacementTests.swift */,
 			);
 			path = SorotTests;
 			sourceTree = "<group>";
@@ -353,6 +356,7 @@
 				9E8A952F67104314B40F30CC /* TextToolsTests.swift in Sources */,
 				AABAEB5E15CA474686C829F2 /* ToolRegistryTests.swift in Sources */,
 				05EDE8A89FC64B1A808557DD /* UnitToolsTests.swift in Sources */,
+				B741C8D775081F4B2ED8B9DC /* BuddyPlacementTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

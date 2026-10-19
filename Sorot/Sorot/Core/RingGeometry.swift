@@ -10,6 +10,51 @@ struct RingGeometry {
     static let undoWindow: TimeInterval = 3.0
     static let trackingInterval: TimeInterval = 1.0 / 60.0
 
+    /// Halo is 26 pt wide and the buddy leans up to 2.4 pt, so a 26 pt gap from
+    /// the pointer tip leaves visible air at every lean and screen edge.
+    static let buddyInset: CGFloat = 26
+    static let buddySize: CGFloat = 30
+
+    /// Buddy centre for a pointer at `pointer` on a screen of `screenSize`.
+    /// Four candidate corners are tried inward-first so the halo never covers
+    /// the pointer and never leaves the screen. Returned point is the centre.
+    static func buddyCentre(
+        pointer: CGPoint,
+        screenSize: CGSize,
+        preferred: BuddyCorner = .bottomRight
+    ) -> CGPoint {
+        let half = buddySize / 2
+        let gap = buddyInset + half
+        let margin = half + 2
+
+        let candidates: [CGPoint] = BuddyCorner.ordered(from: preferred).map { corner in
+            switch corner {
+            case .bottomRight: return CGPoint(x: pointer.x + gap, y: pointer.y + gap)
+            case .bottomLeft: return CGPoint(x: pointer.x - gap, y: pointer.y + gap)
+            case .topRight: return CGPoint(x: pointer.x + gap, y: pointer.y - gap)
+            case .topLeft: return CGPoint(x: pointer.x - gap, y: pointer.y - gap)
+            }
+        }
+
+        let fits = { (point: CGPoint) in
+            point.x - margin >= 0 && point.x + margin <= screenSize.width
+                && point.y - margin >= 0 && point.y + margin <= screenSize.height
+        }
+
+        if let fitting = candidates.first(where: fits) { return fitting }
+        return candidates[0].clamped(within: screenSize, margin: margin)
+    }
+
+    enum BuddyCorner: CaseIterable {
+        case bottomRight, bottomLeft, topRight, topLeft
+
+        static func ordered(from preferred: BuddyCorner) -> [BuddyCorner] {
+            var result = [preferred]
+            result += allCases.filter { $0 != preferred }
+            return result
+        }
+    }
+
     static func centres(count: Int, around center: CGPoint) -> [CGPoint] {
         let chipCount = max(1, min(count, maxChips))
         guard chipCount > 1 else {
@@ -52,5 +97,14 @@ struct RingGeometry {
             }
         }
         return best?.index
+    }
+}
+
+extension CGPoint {
+    func clamped(within size: CGSize, margin: CGFloat) -> CGPoint {
+        CGPoint(
+            x: min(max(x, margin), size.width - margin),
+            y: min(max(y, margin), size.height - margin)
+        )
     }
 }

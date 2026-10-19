@@ -66,15 +66,6 @@ struct RingView: View {
     }
 
     private var buddyPoint: CGPoint {
-        let offsetX: CGFloat = 35
-        let offsetY: CGFloat = 25
-        var point = CGPoint(x: pointer.x + offsetX, y: pointer.y + offsetY)
-        if point.x + 40 > screenSize.width {
-            point.x = pointer.x - offsetX
-        }
-        if point.y + 40 > screenSize.height {
-            point.y = pointer.y - offsetY
-        }
-        return point
+        RingGeometry.buddyCentre(pointer: pointer, screenSize: screenSize)
     }
 }
