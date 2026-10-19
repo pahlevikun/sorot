@@ -10,6 +10,8 @@ struct RingView: View {
     let screenSize: CGSize
     let marquee: CGRect?
 
+    @State private var bloom: CGFloat = 0
+
     var body: some View {
         ZStack {
             if let marquee {
@@ -25,15 +27,25 @@ struct RingView: View {
                         highlightedOpacity: opacity(for: index, state: .highlighted),
                         runningOpacity: opacity(for: index, state: .running)
                     )
-                    .position(point)
+                    .scaleEffect(bloom)
+                    .position(bloomed(point))
                 }
                 BuddyView(state: buddyState)
-                    .position(buddyPoint)
+                    .position(bloomed(buddyPoint))
                     .opacity(visible ? 1 : 0)
                     .animation(.easeOut(duration: RingGeometry.fadeInDuration), value: visible)
             }
         }
         .frame(width: screenSize.width, height: screenSize.height)
+        .onChange(of: visible) { _, shown in
+            bloom = shown ? 0 : 1
+            guard shown else { return }
+            withAnimation(.spring(response: 0.30, dampingFraction: 0.74)) { bloom = 1 }
+        }
+    }
+
+    private func bloomed(_ point: CGPoint) -> CGPoint {
+        RingGeometry.bloomed(point, from: center, bloom: bloom)
     }
 
     private enum ChipVisualState {

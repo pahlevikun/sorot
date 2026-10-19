@@ -116,13 +116,13 @@ def build_runner(test_files) -> str:
     parts = [RUNNER_HEAD]
     calls = []
     for path in test_files:
-        body = path.read_text()
-        body = re.sub(r"^import .*$", "", body, flags=re.M)
-        body = re.sub(r"final class \w+: XCTestCase \{", "", body)
+        raw = path.read_text()
+        body = re.sub(r"^import .*$", "", raw, flags=re.M)
+        class_name = re.search(r"final class (\w+): XCTestCase", body).group(1)
+        # Keep the class as a normal type and call it as an instance. Properties
+        # stay instance state, so nothing collides across files in one runner.
         body = body.replace("@testable import Sorot", "")
-        body = body.rstrip()
-        if body.endswith("}"):
-            body = body[:-1]
+        body = re.sub(r"final class (\w+): XCTestCase \{", r"final class \1 {", body)
         body = re.sub(r"func (test_\w+)\(\) \{", r"func \1_() {", body)
         body = body.replace("XCTAssertEqual(", "eq(")
         body = body.replace("XCTAssertGreaterThanOrEqual(", "gte(")
@@ -135,11 +135,11 @@ def build_runner(test_files) -> str:
         body = re.sub(r",\s*accuracy:\s*[0-9.]+", "", body)
         parts.append(f"// --- {path.name}")
         parts.append(body)
-        for fn in re.findall(r"func (test_\w+)\(\)", path.read_text()):
-            calls.append(fn)
+        for fn in re.findall(r"func (test_\w+)\(\)", raw):
+            calls.append((class_name, fn))
 
-    for fn in calls:
-        parts.append(f'{fn}_()')
+    for cls, fn in calls:
+        parts.append(f"{cls}().{fn}_()")
     parts.append('')
     parts.append('print("checks: \\(checks), failures: \\(failures)")')
     parts.append("exit(failures == 0 ? 0 : 1)")

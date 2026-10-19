@@ -55,6 +55,15 @@ struct RingGeometry {
         }
     }
 
+    /// Chips grow out of the press point: interpolate from `center` to the final
+    /// position. Pure, so the opening motion is testable without a display.
+    static func bloomed(_ point: CGPoint, from center: CGPoint, bloom: CGFloat) -> CGPoint {
+        CGPoint(
+            x: center.x + (point.x - center.x) * bloom,
+            y: center.y + (point.y - center.y) * bloom
+        )
+    }
+
     static func centres(count: Int, around center: CGPoint) -> [CGPoint] {
         let chipCount = max(1, min(count, maxChips))
         guard chipCount > 1 else {
