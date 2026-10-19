@@ -20,8 +20,8 @@ ACCENT = "#6bc9ba"
 SURFACE = "#12151a"
 
 POINTER = (
-    '<path d="M0 0 L0 16.4 L4.3 12.4 L6.7 18 L9.2 16.9 L6.9 11.5 L12.6 11.2 Z" '
-    'fill="#ffffff" stroke="#0b0d10" stroke-width="1.15" stroke-linejoin="round"/>'
+    '<path d="M0 0 L0 15.4 L4.5 11.2 L6.9 17.4 L9.4 16.3 L7 10.3 L11.6 10.3 Z" '
+    'fill="#ffffff" stroke="#0b0d10" stroke-width="0.55" stroke-linejoin="round"/>'
 )
 
 ICON_SVG = """<svg width="{s}" height="{s}" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
@@ -71,12 +71,13 @@ def buddy(state, lean=0.0):
         ).format(a=ACCENT)
 
     return (
-        '<g transform="translate({dx} {dy}) rotate({rot} 15 15)">'
-        '<circle cx="15" cy="15" r="13" fill="{a}" opacity="{ho}" filter="url(#soft)"/>'
-        '<g transform="translate(15 15) scale({sc})">'
+        '<g transform="translate({dx} {dy}) rotate({rot} {cx} {cy})">'
+        '<circle cx="{cx}" cy="{cy}" r="13" fill="{a}" opacity="{ho}" filter="url(#soft)"/>'
+        '<g transform="translate({cx} {cy}) scale({sc})">'
         '<circle cx="0" cy="0" r="{cr}" fill="{a}"/>'
         "{ring}</g></g>"
-    ).format(dx=round(lean * 2.4, 2), dy=round(lean * 0.9, 2),
+    ).format(cx=round(15 + lean * 2.4, 2), cy=round(15 + lean * 0.9, 2),
+             dx=round(lean * 2.4, 2), dy=round(lean * 0.9, 2),
              rot=round(lean * 4, 2), a=ACCENT, ho=round(alpha * 0.14, 3),
              sc=scale, cr=round(core / 2, 2), ring=ring)
 
@@ -91,13 +92,13 @@ def buddy_html():
     ]
     cells = []
     for label, frame, lean in states:
-        pointer_x = round(15 - lean * 2.4, 2)
+        pointer_x = 9.5
         cells.append(
             '<div class="cell"><div class="pair">'
-            '<svg width="118" height="118" viewBox="0 0 30 30">'
-            '<g transform="translate({px} 12) scale(0.62)">{ptr}</g>{frame}</svg>'
-            '<svg class="zoom" width="146" height="146" viewBox="5.5 5.5 19 19">'
-            '<g transform="translate({px} 12) scale(0.62)">{ptr}</g>{frame}</svg>'
+            '<svg width="118" height="118" viewBox="1 1 28 28">'
+            '<g transform="translate({px} 13) scale(0.58)">{ptr}</g>{frame}</svg>'
+            '<svg class="zoom" width="146" height="146" viewBox="3.2 3.2 23.6 23.6">'
+            '<g transform="translate({px} 13) scale(0.58)">{ptr}</g>{frame}</svg>'
             '</div><span class="lbl">{label}</span></div>'.format(
                 px=pointer_x, ptr=POINTER, frame=frame, label=label))
 
