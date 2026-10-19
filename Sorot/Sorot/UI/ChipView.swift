@@ -9,36 +9,43 @@ struct ChipView: View {
 
     var body: some View {
         ZStack {
-            chipFace.opacity(normalOpacity)
-            chipFace
-                .scaleEffect(1.08)
+            chipFace(style: .normal).opacity(normalOpacity)
+            chipFace(style: .highlighted)
+                .scaleEffect(1.06)
                 .opacity(highlightedOpacity)
-            chipFace
-                .overlay(ProgressView().controlSize(.small))
-                .opacity(runningOpacity)
+            chipFace(style: .running).opacity(runningOpacity)
         }
         .animation(.spring(response: 0.18, dampingFraction: 0.7), value: highlightedOpacity)
         .frame(width: RingGeometry.chipSize, height: RingGeometry.chipSize)
     }
 
-    private var chipFace: some View {
-        VStack(spacing: 4) {
+    private enum Style {
+        case normal, highlighted, running
+    }
+
+    private func chipFace(style: Style) -> some View {
+        let isActive = style != .normal
+        return VStack(spacing: 4) {
             Image(symbol)
                 .resizable()
                 .scaledToFit()
                 .frame(width: 22, height: 22)
+                .foregroundStyle(isActive ? DesignTokens.accent : DesignTokens.textMuted)
             Text(title)
-                .font(.system(size: 9, weight: .medium))
-                .foregroundStyle(DesignTokens.text)
+                .font(.system(size: 9, weight: isActive ? .semibold : .medium))
+                .foregroundStyle(isActive ? DesignTokens.text : DesignTokens.textMuted)
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(DesignTokens.surfaceRaised)
+        .background(isActive ? DesignTokens.surfaceRaised : DesignTokens.surface)
         .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .stroke(DesignTokens.line, lineWidth: 1)
+                .stroke(isActive ? DesignTokens.accent : DesignTokens.line,
+                        lineWidth: isActive ? 1.4 : 1)
         )
+        .shadow(color: DesignTokens.cursorInk.opacity(isActive ? 0.45 : 0.25),
+                radius: isActive ? 8 : 4, y: 2)
     }
 }

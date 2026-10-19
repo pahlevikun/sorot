@@ -1,8 +1,8 @@
 import SwiftUI
 
-/// The buddy. A small companion that trails the pointer, breathes while idle,
-/// leans toward the chip the user is aiming at, and pulses while a tool runs.
-/// Motion is hand-tuned springs, not a library.
+/// The buddy. A small companion drawn in the pointer's own colours so it reads
+/// as a second cursor, not a separate ornament. It trails the pointer, leans
+/// toward the aimed chip, and pulses while a tool runs.
 struct BuddyView: View {
     let state: State
 
@@ -27,7 +27,7 @@ struct BuddyView: View {
             RippleRing(active: isRunning, delay: 0)
             RippleRing(active: isRunning, delay: 0.5)
             halo
-                .opacity(isRunning ? (pulse ? 1.0 : 0.5) : 0.55)
+                .opacity(isRunning ? (pulse ? 0.50 : 0.20) : 0.28)
             core
                 .scaleEffect(isRunning ? (pulse ? 1.18 : 1.0) : 1 + breath * 0.05)
         }
@@ -49,17 +49,22 @@ struct BuddyView: View {
         }
     }
 
+    /// A white disc inside a dark ring: the same two-tone as the arrow.
     private var core: some View {
         Circle()
-            .fill(DesignTokens.accent)
-            .frame(width: 11, height: 11)
+            .fill(DesignTokens.cursorFill)
+            .frame(width: 10, height: 10)
+            .overlay(
+                Circle().stroke(DesignTokens.cursorInk, lineWidth: 1.4)
+            )
+            .shadow(color: DesignTokens.cursorInk.opacity(0.5), radius: 1.5, y: 0.5)
     }
 
     private var halo: some View {
         Circle()
-            .fill(DesignTokens.accent.opacity(0.16))
+            .fill(DesignTokens.cursorFill)
             .frame(width: 26, height: 26)
-            .blur(radius: 4)
+            .blur(radius: 5)
     }
 }
 
@@ -72,7 +77,7 @@ private struct RippleRing: View {
 
     var body: some View {
         Circle()
-            .stroke(DesignTokens.accent.opacity(0.55), lineWidth: 1.4)
+            .stroke(DesignTokens.cursorInk.opacity(0.72), lineWidth: 2)
             .frame(width: 20, height: 20)
             .scaleEffect(expanded ? 1.65 : 0.55)
             .opacity(active && expanded ? 0 : (active ? 0.7 : 0))
