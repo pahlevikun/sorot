@@ -1,8 +1,8 @@
 import SwiftUI
 
 /// The buddy. A small companion that trails the pointer, breathes while idle,
-/// leans toward the chip the user is aiming at, and folds into a spinner while
-/// a tool runs. Motion is hand-tuned springs, not a library.
+/// leans toward the chip the user is aiming at, and pulses while a tool runs.
+/// Motion is hand-tuned springs, not a library.
 struct BuddyView: View {
     let state: State
 
@@ -13,7 +13,7 @@ struct BuddyView: View {
     }
 
     @State private var breath: CGFloat = 0
-    @State private var spin: Double = 0
+    @State private var pulse = false
 
     private var lean: CGFloat {
         if case let .leaning(angle) = state { return angle }
@@ -24,54 +24,65 @@ struct BuddyView: View {
 
     var body: some View {
         ZStack {
+            RippleRing(active: isRunning, delay: 0)
+            RippleRing(active: isRunning, delay: 0.5)
             halo
-                .opacity(isRunning ? 0.9 : 0.55)
+                .opacity(isRunning ? (pulse ? 1.0 : 0.5) : 0.55)
             core
-                .rotationEffect(.degrees(spin))
+                .scaleEffect(isRunning ? (pulse ? 1.18 : 1.0) : 1 + breath * 0.05)
         }
         .frame(width: 30, height: 30)
-        .scaleEffect(isRunning ? 0.86 : 1 + breath * 0.05)
         .rotationEffect(.degrees(Double(lean) * 4))
         .offset(x: lean * 2.4, y: lean * 0.9)
         .animation(.spring(response: 0.34, dampingFraction: 0.72), value: lean)
-        .animation(.spring(response: 0.22, dampingFraction: 0.8), value: isRunning)
-        .onAppear(perform: startBreathing)
-        .onChange(of: isRunning) { _, running in
-            if running { startSpinning() } else { spin = 0 }
+        .onAppear {
+            withAnimation(.easeInOut(duration: 2).repeatForever(autoreverses: true)) {
+                breath = 1
+            }
         }
-    }
-
-    private var core: some View {
-        ZStack {
-            Circle()
-                .fill(DesignTokens.accent)
-                .frame(width: 11, height: 11)
-            if isRunning {
-                Circle()
-                    .trim(from: 0, to: 0.34)
-                    .stroke(DesignTokens.accent, style: StrokeStyle(lineWidth: 2, lineCap: .round))
-                    .frame(width: 20, height: 20)
+        .onChange(of: isRunning) { _, running in
+            pulse = false
+            guard running else { return }
+            withAnimation(.easeInOut(duration: 0.62).repeatForever(autoreverses: true)) {
+                pulse = true
             }
         }
     }
 
+    private var core: some View {
+        Circle()
+            .fill(DesignTokens.accent)
+            .frame(width: 11, height: 11)
+    }
+
     private var halo: some View {
         Circle()
-            .fill(DesignTokens.accent.opacity(0.14))
+            .fill(DesignTokens.accent.opacity(0.16))
             .frame(width: 26, height: 26)
             .blur(radius: 4)
     }
+}
 
-    private func startBreathing() {
-        withAnimation(.easeInOut(duration: 2).repeatForever(autoreverses: true)) {
-            breath = 1
-        }
-    }
+/// One ring that grows out of the buddy and fades as it reaches the edge.
+private struct RippleRing: View {
+    let active: Bool
+    let delay: Double
 
-    private func startSpinning() {
-        spin = 0
-        withAnimation(.linear(duration: 0.7).repeatForever(autoreverses: false)) {
-            spin = 360
-        }
+    @State private var expanded = false
+
+    var body: some View {
+        Circle()
+            .stroke(DesignTokens.accent.opacity(0.55), lineWidth: 1.4)
+            .frame(width: 20, height: 20)
+            .scaleEffect(expanded ? 1.65 : 0.55)
+            .opacity(active && expanded ? 0 : (active ? 0.7 : 0))
+            .onChange(of: active) { _, running in
+                expanded = false
+                guard running else { return }
+                withAnimation(.easeOut(duration: 1.0).repeatForever(autoreverses: false)
+                    .delay(delay)) {
+                    expanded = true
+                }
+            }
     }
 }
