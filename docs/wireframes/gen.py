@@ -100,19 +100,19 @@ def screen_ring():
    fill="#fff" stroke="#0b0d10" stroke-width="1.1"/></svg>
 </div>
 
-<div class="hint mono" style="left:64px;top:596px">⌥ ditahan · 4 tool · konteks: teks terseleksi</div>
+<div class="hint mono" style="left:64px;top:596px">⌥ held · 4 tool · context: selected text</div>
 
 <div class="preview" style="left:772px;top:250px;width:436px">
-  <div class="pv-top"><span class="tag">PRATINJAU · belum diterapkan</span>
-    <span class="diff mono">2 usul</span></div>
+  <div class="pv-top"><span class="tag">PREVIEW · not applied yet</span>
+    <span class="diff mono">2 suggestions</span></div>
   <div class="pv-body">
     <div class="line"><span class="del">dimana</span> <span class="arrow">→</span>
       <span class="add">di mana</span></div>
     <div class="line"><span class="del">deadline yang sudah</span> <span class="arrow">→</span>
       <span class="add">tenggat</span></div>
-    <div class="note">Kalimat dipendekkan 1 kata. Nada tetap formal.</div>
+    <div class="note">Sentence shortened by one word. Tone stays formal.</div>
   </div>
-  <div class="pv-foot mono">↵ terapkan · esc batal · ⌘Z 3 detik</div>
+  <div class="pv-foot mono">↵ apply · esc cancels · ⌘Z 3 detik</div>
 </div>
 
 <style>
@@ -169,7 +169,7 @@ def screen_anatomy():
 <div class="grid-bg"></div>
 
 <div class="k" style="position:absolute;left:64px;top:56px">anatomi interaksi · pointer-first</div>
-<div class="ttl" style="position:absolute;left:64px;top:78px">Roda nempel kursor, commit saat lepas</div>
+<div class="ttl" style="position:absolute;left:64px;top:78px">Roda nempel kursor, commit saat release</div>
 
 <svg width="720" height="720" style="position:absolute;left:20px;top:80px">
   <circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="#39424c" stroke-dasharray="3 6"/>
@@ -204,22 +204,22 @@ def screen_anatomy():
 <div class="cl mono" style="left:{cx-30}px;top:{cy-118}px">4</div>
 
 <div class="spec">
-  <div class="srow"><b>1</b><div><p>Dead zone 56 px</p><span>Balik ke tengah = batal. Tidak ada yang terpilih karena salah geser.</span></div></div>
+  <div class="srow"><b>1</b><div><p>Dead zone 56 px</p><span>Return to centre cancels. Nothing is selected by an accidental drift.</span></div></div>
   <div class="srow"><b>2</b><div><p>Orbit 132 px, chip 52 px</p><span>Target efektif 96 px. Overshoot aman: geser jauh lalu balik, tetap kena.</span></div></div>
-  <div class="srow"><b>3</b><div><p>Commit saat lepas ⌥</p><span>Tanpa klik. Klik = satu langkah lagi, dan tangan sudah di mouse.</span></div></div>
-  <div class="srow"><b>4</b><div><p>Jumlah chip ikut konteks</p><span>Maks 5. Lebih dari 5 berarti filter konteksnya salah, bukan roda perlu di-scroll.</span></div></div>
+  <div class="srow"><b>3</b><div><p>Commit saat release ⌥</p><span>No click. A click is one more step, and the hand is already on the mouse.</span></div></div>
+  <div class="srow"><b>4</b><div><p>Chip count follows the context</p><span>Maks 5. More than five means the context filter is wrong, not that the wheel needs scrolling.</span></div></div>
 
   <div class="tl">
-    <div class="tl-row"><span class="mono">0 ms</span> ⌥ ditekan</div>
-    <div class="tl-row"><span class="mono">120 ms</span> roda fade-in 90 ms</div>
-    <div class="tl-row"><span class="mono">250 ms</span> hover chip → pratinjau hasil</div>
-    <div class="tl-row"><span class="mono">lepas</span> aksi jalan, ring jadi pill</div>
-    <div class="tl-row"><span class="mono">3 dtk</span> ⌘Z masih bisa undo</div>
+    <div class="tl-row"><span class="mono">0 ms</span> ⌥ pressed</div>
+    <div class="tl-row"><span class="mono">120 ms</span> wheel fades in 90 ms</div>
+    <div class="tl-row"><span class="mono">250 ms</span> hover chip, preview the result</div>
+    <div class="tl-row"><span class="mono">release</span> action runs, ring becomes a pill</div>
+    <div class="tl-row"><span class="mono">3 dtk</span> ⌘Z still undoes</div>
   </div>
 
   <div class="foot">Fitts: chip di orbit punya target tak terbatas ke arah luar.
   Menu dropdown butuh presisi di dalam list sempit. Ini sebabnya pointer-first lebih cepat
-  dari keyboard-first untuk aksi yang tidak perlu diketik.</div>
+  from keyboard-first for actions that need no typing.</div>
 </div>
 
 <style>
@@ -281,10 +281,10 @@ def screen_all():
     return HEAD + f"""
 <div class="wall"></div>
 <div class="dim-bg"></div>
-<div class="k" style="position:absolute;left:40px;top:44px">mode jelajah · hover lubang tengah 200 ms</div>
-<div class="ttl" style="position:absolute;left:40px;top:66px">Semua tool, masih tanpa mengetik</div>
+<div class="k" style="position:absolute;left:40px;top:44px">mode jelajah · hover lubang centre 200 ms</div>
+<div class="ttl" style="position:absolute;left:40px;top:66px">Every tool, still without typing</div>
 <div class="sub" style="position:absolute;left:40px;top:102px">
-Roda normal cuma menampilkan 3-5 tool yang relevan. Ini halaman depan kalau lo butuh yang lain.</div>
+The normal wheel only shows 3-5 relevant tools. This is the front page when you need the rest.</div>
 {cards}
 <div class="center">
   <div class="cdot">{svg("grid", 18, T['accent'])}</div>
@@ -345,7 +345,7 @@ def screen_capture():
 </div>
 
 <div class="pv" style="left:700px;top:150px;width:508px">
-  <div class="pvh"><span class="tag">PRATINJAU · 5 × 4</span>
+  <div class="pvh"><span class="tag">PREVIEW · 5 × 4</span>
     <span class="ptabs"><b class="act">TSV</b><b>CSV</b><b>MD</b></span></div>
   <pre class="pvcode mono">Area&#9;Target&#9;Aktual&#9;Gap
 Jakarta&#9;1.240&#9;1.198&#9;−3,4%
@@ -356,7 +356,7 @@ Medan&#9;512&#9;548&#9;+7,0%</pre>
     <span class="conf mono">akurasi 100%</span></div>
 </div>
 
-<div class="hintbar mono">⌥ + drag · lepas = ambil. Tidak ada window baru, tidak ada upload.</div>
+<div class="hintbar mono">⌥ + drag · release to capture. No new window, no upload.</div>
 
 <style>
 .win{{position:absolute;background:{T['panel']};border:1px solid {T['line']};
@@ -436,9 +436,9 @@ def screen_apply():
 
 <div class="fail" style="left:806px;top:96px;width:400px">
   <div class="fh">Kalau tulis-balik gagal</div>
-  <p>App Electron dan web view sering menolak Accessibility API. Jangan bilang "gagal", bilang langkah berikutnya.</p>
+  <p>Electron apps and web views often refuse the Accessibility API. Do not say "failed", say what to do next.</p>
   <div class="fbody mono">teks sudah di clipboard<br>press ⌘V di kolom</div>
-  <div class="ff">Rencana B yang selalu jalan. Demo tidak pernah mati di depan juri.</div>
+  <div class="ff">A plan B that always works. The demo never dies in front of a judge.</div>
 </div>
 
 <style>

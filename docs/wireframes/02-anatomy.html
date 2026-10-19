@@ -1,0 +1,101 @@
+<!doctype html><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1280px;height:824px;overflow:hidden}
+body{background:#12151a;font-family:-apple-system,"SF Pro Text","Inter",system-ui,sans-serif;
+      color:#e6e9ee;-webkit-font-smoothing:antialiased}
+.mono{font-family:"SF Mono",ui-monospace,"JetBrains Mono",monospace}
+.wall{position:absolute;inset:0;background:
+   radial-gradient(900px 620px at 12% 8%, #1b253033 0%, transparent 70%),
+   radial-gradient(760px 560px at 92% 92%, #21323a26 0%, transparent 70%),
+   linear-gradient(160deg,#0f1216 0%,#12151a 46%,#0e1116 100%)}
+.k{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8b939f}
+</style>
+<div class="wall"></div>
+<div class="grid-bg"></div>
+
+<div class="k" style="position:absolute;left:64px;top:56px">anatomi interaksi · pointer-first</div>
+<div class="ttl" style="position:absolute;left:64px;top:78px">Roda nempel kursor, commit saat release</div>
+
+<svg width="720" height="720" style="position:absolute;left:20px;top:80px">
+  <circle cx="372" cy="430" r="132" fill="none" stroke="#39424c" stroke-dasharray="3 6"/>
+  <circle cx="372" cy="430" r="28" fill="none" stroke="#4b5560" stroke-dasharray="2 4"/>
+  <circle cx="372" cy="430" r="178" fill="none" stroke="#2a3138" stroke-dasharray="2 8"/>
+  <!-- radial spokes with gap -->
+  <g stroke="#2f373f" stroke-width="1">
+    <line x1="402" y1="430" x2="468" y2="430"/>
+    <line x1="372" y1="400" x2="372" y2="334"/>
+    <line x1="372" y1="460" x2="372" y2="526"/>
+  </g>
+  <!-- pointer path arrow -->
+  <path d="M380 426 Q 452 360 492 416" fill="none"
+        stroke="#6bc9ba" stroke-width="1.6" stroke-dasharray="5 5"/>
+  <path d="M486 404 l8 12 -14 1z" fill="#6bc9ba"/>
+</svg>
+
+<circle cx="372" cy="430" r="5" fill="#fff"/>
+<circle cx="372" cy="430" r="11" fill="none" stroke="#6bc9ba" stroke-width="1.4" opacity=".7"/>
+
+<div class="chipfocus" style="left:504px;top:372px">
+  <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6bc9ba" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18 9.5 6 14 18"/><path d="M7 14h5"/><path d="M15.5 15.5l2 2 3.5-4.5"/></svg></span>
+  <span class="lb">Benerin bahasa</span>
+</div>
+<div class="chipg" style="left:372px;top:266px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="11" height="11" rx="2.2"/><path d="M9 19.5h9a2 2 0 0 0 2-2v-9"/></svg><span>Copy plain</span></div>
+<div class="chipg" style="left:372px;top:594px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M8.5 4v3"/><path d="M11 7c0 4-3 7.2-7 8.2"/><path d="M6 11c1.4 2.6 3.4 4.1 6 5"/><path d="M13 19l3.4-8 3.4 8"/><path d="M14.4 16.2h4"/></svg><span>Terjemah</span></div>
+<div class="chipg" style="left:192px;top:430px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 0 0 0 6v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-6z"/><path d="M9 9.5h6M9 13h4"/></svg><span>Jadi tiket</span></div>
+
+<div class="cl mono" style="left:412px;top:526px">1</div>
+<div class="cl mono" style="left:522px;top:344px">2</div>
+<div class="cl mono" style="left:568px;top:436px">3</div>
+<div class="cl mono" style="left:342px;top:312px">4</div>
+
+<div class="spec">
+  <div class="srow"><b>1</b><div><p>Dead zone 56 px</p><span>Return to centre cancels. Nothing is selected by an accidental drift.</span></div></div>
+  <div class="srow"><b>2</b><div><p>Orbit 132 px, chip 52 px</p><span>Target efektif 96 px. Overshoot aman: geser jauh lalu balik, tetap kena.</span></div></div>
+  <div class="srow"><b>3</b><div><p>Commit saat release ⌥</p><span>No click. A click is one more step, and the hand is already on the mouse.</span></div></div>
+  <div class="srow"><b>4</b><div><p>Chip count follows the context</p><span>Maks 5. More than five means the context filter is wrong, not that the wheel needs scrolling.</span></div></div>
+
+  <div class="tl">
+    <div class="tl-row"><span class="mono">0 ms</span> ⌥ pressed</div>
+    <div class="tl-row"><span class="mono">120 ms</span> wheel fades in 90 ms</div>
+    <div class="tl-row"><span class="mono">250 ms</span> hover chip, preview the result</div>
+    <div class="tl-row"><span class="mono">release</span> action runs, ring becomes a pill</div>
+    <div class="tl-row"><span class="mono">3 dtk</span> ⌘Z still undoes</div>
+  </div>
+
+  <div class="foot">Fitts: chip di orbit punya target tak terbatas ke arah luar.
+  Menu dropdown butuh presisi di dalam list sempit. Ini sebabnya pointer-first lebih cepat
+  from keyboard-first for actions that need no typing.</div>
+</div>
+
+<style>
+.grid-bg{position:absolute;inset:0;background-image:
+  linear-gradient(#ffffff06 1px,transparent 1px),
+  linear-gradient(90deg,#ffffff06 1px,transparent 1px);
+  background-size:40px 40px;mask-image:radial-gradient(700px 700px at 420px 440px,#000,transparent 78%)}
+.ttl{font-size:26px;font-weight:600;letter-spacing:-.02em}
+.chipfocus{position:absolute;width:118px;height:78px;border-radius:18px;
+  background:#22312f;border:1px solid #6bc9ba;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:6px;box-shadow:0 18px 44px #000a,
+  0 0 0 7px rgba(107,201,186,.09)}
+.chipfocus .lb{font-size:10.5px;color:#dbe8e5}
+.chipg{position:absolute;width:88px;height:54px;margin-left:-44px;margin-top:-27px;
+  border-radius:14px;background:#20252c;border:1px solid #2a2f37;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  color:#8b939f;font-size:9.5px}
+.cl{position:absolute;width:19px;height:19px;border-radius:50%;background:#6bc9ba;
+  color:#0d1413;font-size:10.5px;font-weight:700;display:flex;align-items:center;
+  justify-content:center}
+.spec{position:absolute;left:762px;top:56px;width:456px}
+.srow{display:flex;gap:14px;padding:13px 0;border-bottom:1px solid #2a2f37}
+.srow b{width:19px;height:19px;flex:none;border-radius:50%;background:#6bc9ba;color:#0d1413;
+  font-size:10.5px;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.srow p{font-size:13.5px;font-weight:600;margin-bottom:4px}
+.srow span{font-size:11.5px;color:#8b939f;line-height:1.5;display:block}
+.tl{margin-top:20px;background:#191d23;border:1px solid #2a2f37;
+  border-radius:14px;padding:8px 16px}
+.tl-row{display:flex;gap:16px;font-size:11.5px;color:#c3c9d1;padding:7px 0;
+  border-bottom:1px solid #232830}
+.tl-row:last-child{border-bottom:none}
+.tl-row .mono{width:58px;color:#5d646f;font-size:10.5px}
+.foot{margin-top:20px;font-size:11.5px;line-height:1.65;color:#8b939f}
+</style>

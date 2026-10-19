@@ -5,75 +5,75 @@
 <h1 align="center">Sorot</h1>
 
 <p align="center">
-  Roda alat di kursor. Tahan Option, pilih, lepas.<br>
-  Semua jalan offline. Tanpa akun. Tanpa jaringan.
+  A tool wheel at your cursor. Hold Option, pick, release.<br>
+  Everything runs offline. No account. No network.
 </p>
 
 <p align="center">
   <a href="https://github.com/pahlevikun/sorot/actions/workflows/ci.yml"><img src="https://github.com/pahlevikun/sorot/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <img src="https://img.shields.io/badge/lisensi-MIT-blue.svg" alt="MIT">
+  <img src="https://img.shields.io/badge/licence-MIT-blue.svg" alt="MIT">
   <img src="https://img.shields.io/badge/macOS-14%2B-lightgrey.svg" alt="macOS 14+">
-  <img src="https://img.shields.io/badge/dependensi-nol-brightgreen.svg" alt="Nol dependensi">
+  <img src="https://img.shields.io/badge/dependencies-none-brightgreen.svg" alt="No dependencies">
 </p>
 
 <p align="center">
-  <img src="assets/preview-live.png" width="900" alt="Roda alat muncul di kursor, di atas dokumen yang sedang diedit">
+  <img src="assets/preview-live.png" width="900" alt="The tool wheel at the cursor over a document being edited">
 </p>
 
-## Kenapa
+## Why
 
-Raycast dan sejenisnya minta lo hafal nama perintah, buka jendela, lalu ketik.
+Launchers ask you to remember a command name, open a window, and type.
 
-Sorot tidak. Tahan Option di mana pun, roda muncul di kursor, isinya sudah
-disaring sesuai apa yang ada di bawah pointer. Lepas di chip yang lo mau.
+Sorot does not. Hold Option anywhere and a wheel appears at the cursor. It is
+already filtered down to what makes sense for whatever sits under the pointer.
+Release on the chip you want.
 
-Tidak ada jendela baru. Tidak ada yang diketik. Tidak ada satu byte pun yang
-keluar dari Mac.
+No new window. Nothing to type. Not one byte leaves your Mac.
 
-## Cara pakai
+## How to use
 
-| Gestur | Hasil |
+| Gesture | Result |
 |---|---|
-| Tahan **Option** | Roda muncul, maksimal lima alat sesuai konteks |
-| Geser ke sebuah chip | Chip menyala, pratinjau hasil muncul |
-| Lepas **Option** di atas chip | Terapkan ke seleksi, atau salin ke clipboard |
-| Tekan **Option** kurang dari 120 ms | Tidak terjadi apa pun |
-| **Option** lalu seret area | Marquee, tabel di layar jadi TSV |
-| **Command Z** selama toast muncul | Kembalikan teks asli |
+| Hold **Option** | The wheel appears, at most five tools for the context |
+| Move onto a chip | The chip lights up and shows a preview of the result |
+| Release **Option** on a chip | Apply it to the selection, or copy it |
+| Tap **Option** under 120 ms | Nothing happens |
+| **Option** then drag a region | A marquee, and the on screen table becomes TSV |
+| **Command Z** while the toast shows | Restore the original text |
 
-Konteks yang dikenali: teks terseleksi, area yang diseret, terminal, dan
-desktop kosong. Roda hanya menampilkan alat yang masuk akal untuk konteks itu.
+Recognised contexts: selected text, a dragged region, a terminal, and an empty
+desktop. The wheel only shows tools that fit the context.
 
-## Alat yang tersedia
+## Tools
 
-Semuanya offline, semuanya selesai di bawah satu milidetik.
+All offline. All finish under a millisecond.
 
-| ID | Judul | Konteks | Hasil |
+| ID | Title | Context | Result |
 |---|---|---|---|
-| `uppercase` | HURUF BESAR | seleksi | ubah di tempat |
-| `lowercase` | huruf kecil | seleksi | ubah di tempat |
-| `titlecase` | Huruf Judul | seleksi | ubah di tempat |
-| `slug` | Slug | seleksi | ubah di tempat |
-| `copyplain` | Salin polos | seleksi, desktop | clipboard |
-| `trimlines` | Rapikan baris | seleksi, terminal | ubah di tempat |
-| `sortlines` | Urutkan baris | seleksi, terminal | ubah di tempat |
-| `uniquelines` | Hapus duplikat | seleksi, terminal | ubah di tempat |
-| `base64` | Base64 | seleksi, desktop | clipboard |
-| `sha256` | SHA256 | seleksi, desktop | clipboard |
-| `md5` | MD5 | seleksi, desktop | clipboard |
-| `prettyjson` | Rapi JSON | seleksi | ubah di tempat |
-| `minifyjson` | Rapat JSON | seleksi | ubah di tempat |
-| `urlencode` | Encode URL | seleksi | ubah di tempat |
-| `urldecode` | Decode URL | seleksi | ubah di tempat |
-| `jwt` | Baca JWT | seleksi | pratinjau |
-| `unit` | Ubah satuan | seleksi | ubah di tempat |
-| `timestamp` | Ubah waktu | seleksi | ubah di tempat |
-| `tsv` | Salin TSV | area | clipboard |
-| `csv` | Salin CSV | area | clipboard |
+| `uppercase` | UPPERCASE | selection | edit in place |
+| `lowercase` | lowercase | selection | edit in place |
+| `titlecase` | Title Case | selection | edit in place |
+| `slug` | Slug | selection | edit in place |
+| `copyplain` | Copy plain | selection, desktop | clipboard |
+| `trimlines` | Trim lines | selection, terminal | edit in place |
+| `sortlines` | Sort lines | selection, terminal | edit in place |
+| `uniquelines` | Dedupe lines | selection, terminal | edit in place |
+| `base64` | Base64 | selection, desktop | clipboard |
+| `sha256` | SHA256 | selection, desktop | clipboard |
+| `md5` | MD5 | selection, desktop | clipboard |
+| `prettyjson` | Pretty JSON | selection | edit in place |
+| `minifyjson` | Minify JSON | selection | edit in place |
+| `urlencode` | Encode URL | selection | edit in place |
+| `urldecode` | Decode URL | selection | edit in place |
+| `jwt` | Read JWT | selection | preview |
+| `unit` | Convert unit | selection | edit in place |
+| `timestamp` | Convert time | selection | edit in place |
+| `tsv` | Copy TSV | region | clipboard |
+| `csv` | Copy CSV | region | clipboard |
 
-## Cara pasang
+## Install
 
-Rilis biner belum tersedia. Bangun sendiri, butuh Xcode 15 atau lebih baru:
+There is no binary release yet. Build it yourself. You need Xcode 15 or newer.
 
 ```bash
 git clone https://github.com/pahlevikun/sorot.git
@@ -82,79 +82,74 @@ xcodebuild -scheme Sorot -destination 'platform=macOS' -configuration Release bu
 open ~/Library/Developer/Xcode/DerivedData/Sorot-*/Build/Products/Release/Sorot.app
 ```
 
-Saat pertama jalan, macOS meminta dua izin:
+On first launch macOS asks for two permissions:
 
-- **Accessibility**, untuk membaca teks terseleksi, menulis balik hasilnya, dan
-  menangkap tombol Option secara global.
-- **Screen Recording**, hanya dipakai saat lo menyeret area untuk OCR.
+- **Accessibility**, to read the selected text, write the result back, and catch
+  the Option key system wide.
+- **Screen Recording**, used only when you drag a region for OCR.
 
-Aplikasi muncul di menu bar. Tidak ada ikon di Dock.
+The app lives in the menu bar. There is no Dock icon.
 
-## Bangun dan uji
+## Build and test
 
 ```bash
 cd Sorot
 xcodebuild test -scheme Sorot -destination 'platform=macOS' -only-testing:SorotTests
 ```
 
-Semua logika di `Core/` dan `Tools/` bebas AppKit dan SwiftUI, jadi bisa diuji
-tanpa layar. Untuk host tanpa Xcode, ada harness yang menjalankan kasus uji yang
-sama:
+Every decision in `Core/` and `Tools/` avoids AppKit and SwiftUI, so it can be
+tested without a display. On a host without Xcode there is a harness that runs
+the same cases:
 
 ```bash
 python3 scripts/verify-core.py
 ```
 
-Bikin DMG tanpa tanda tangan, hanya jalan di macOS:
+Build an unsigned DMG. macOS only:
 
 ```bash
 ./scripts/build-dmg.sh
 ```
 
-Skrip itu mencetak SHA-256 ke stdout. Artefaknya `build/Sorot-1.0.0.dmg`.
+It prints the SHA-256 to stdout. The artifact lands at `build/Sorot-1.0.0.dmg`.
 
-Regenerasi aset vektor dari sumber yang ada di repo:
+Regenerate the vector assets from the sources in the repo:
 
 ```bash
-python3 scripts/render_assets.py    # ikon app, logo, social preview
-python3 scripts/render_glyphs.py    # glyph alat dan mark menu bar
-python3 scripts/render_preview.py   # lembar pratinjau ikon dan buddy
-python3 scripts/render_motion.py    # filmstrip motion
-python3 scripts/check_icons.py      # pastikan cincin dan inti ada di tiap slot
+python3 scripts/render_assets.py    # app icon, logo, social preview
+python3 scripts/render_glyphs.py    # tool glyphs and the menu bar mark
+python3 scripts/render_preview.py   # icon and buddy sheets
+python3 scripts/render_motion.py    # motion filmstrips
+python3 scripts/check_icons.py      # assert ring and core exist in every slot
 ```
 
-## Arsitektur
+## Architecture
 
 ```
 Sorot/
-  Core/       geometri roda, state machine, registry alat, bentuk tabel   murni
-  Tools/      teks, data, satuan, tabel                                    murni
-  Input/      event tap Option, pelacak kursor, aksesibilitas
-  UI/         panel overlay, roda, chip, buddy, pratinjau, toast
-  Services/   tangkap layar, OCR Vision, clipboard, setelan
-  App/        Coordinator, satu-satunya pemegang state lintas modul
+  Core/       ring geometry, state machine, tool registry, table shape   pure
+  Tools/      text, data, unit, and table transforms                     pure
+  Input/      Option event tap, cursor tracker, accessibility bridge
+  UI/         overlay panel, ring, chip, buddy, preview, toast
+  Services/   screen capture, Vision OCR, clipboard, settings
+  App/        Coordinator, the only holder of cross module state
 ```
 
-Satu panel transparan per layar pada level `.screenSaver`, click-through,
-mengikuti kursor lewat poll 60 fps. Alasan tiap keputusan ada di
+One transparent panel per screen at `.screenSaver` level, click through,
+following the cursor on a 60 fps poll. The reasoning behind each decision is in
 [docs/architecture.md](docs/architecture.md).
 
-## Privasi
+## Privacy
 
-Tidak ada panggilan jaringan di versi 1.0. Tidak ada akun, tidak ada analitik,
-tidak ada pelaporan crash. OCR berjalan di perangkat lewat Vision bawaan Apple.
-Berkas dan teks tidak pernah meninggalkan Mac.
+No network calls in version 1.0. No account, no analytics, no crash reporting.
+OCR runs on device through Apple's Vision framework. Files and text never leave
+the Mac.
 
-## Peta jalan
+## Roadmap
 
-- **v1.0** alat offline, seperti sekarang.
-- **v1.1** alat AI dengan kunci sendiri, opt in, mati secara bawaan.
+- **v1.0** offline tools, as shipped.
+- **v1.1** AI tools with your own key, opt in, off by default.
 
-## Kredit
+## Licence
 
-Mekanisme roda dan pelacakan kursor terinspirasi oleh
-Nothing here is derived from another project.
-
-## Lisensi
-
-MIT. Lihat [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).

@@ -1,26 +1,27 @@
 # Changelog
 
-Semua perubahan penting dicatat di sini.
+All notable changes to this project are documented here.
 
-Format mengikuti [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), dan
-versi mengikuti [Semantic Versioning](https://semver.org/lang/id/).
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and the version numbers follow [Semantic Versioning](https://semver.org/).
 
 ## [1.0.0] - 2026-10-19
 
-### Ditambahkan
+### Added
 
-- Aplikasi menu bar macOS dengan roda alat radial pada tombol Option
-- 18 alat offline instan, plus penangkapan area jadi TSV dan CSV
-- OCR tabel di perangkat lewat Vision, tanpa unggah
-- Jembatan seleksi Accessibility: baca teks, tulis balik, fallback clipboard
-- Pratinjau hasil sebelum diterapkan, dengan undo tiga detik
-- Animasi: roda membuka dari titik tekan, buddy memantul saat alat berjalan,
-  roda melipat saat chip dipilih
-- Setelan untuk pintasan, pilihan alat, dan jalankan saat login
-- Lokalisasi Indonesia dan Inggris
+- macOS menu bar app with a radial tool wheel on the Option key
+- 18 offline tools, plus region capture to TSV and CSV
+- On device table OCR through Vision, with no upload
+- Accessibility selection bridge: read text, write it back, fall back to the
+  clipboard when an app refuses
+- Result preview before applying, with a three second undo window
+- Motion: the wheel opens from the press point, the buddy pulses while a tool
+  runs, the wheel folds in when a chip is chosen
+- Settings for the hotkey, the tool list, and launch at login
+- Indonesian and English localisation
 
-### Batasan yang diketahui
+### Known limitations
 
-- Biner rilis belum tersedia, bangun dari sumber
-- Sebagian aplikasi hanya mendukung clipboard untuk penulisan balik
-- Tabel dari foto kontras rendah belum didukung
+- No binary release yet, build from source
+- Some apps only support the clipboard path for writes
+- Low contrast photo tables are not supported

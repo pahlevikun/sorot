@@ -1,0 +1,88 @@
+<!doctype html><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1280px;height:824px;overflow:hidden}
+body{background:#12151a;font-family:-apple-system,"SF Pro Text","Inter",system-ui,sans-serif;
+      color:#e6e9ee;-webkit-font-smoothing:antialiased}
+.mono{font-family:"SF Mono",ui-monospace,"JetBrains Mono",monospace}
+.wall{position:absolute;inset:0;background:
+   radial-gradient(900px 620px at 12% 8%, #1b253033 0%, transparent 70%),
+   radial-gradient(760px 560px at 92% 92%, #21323a26 0%, transparent 70%),
+   linear-gradient(160deg,#0f1216 0%,#12151a 46%,#0e1116 100%)}
+.k{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8b939f}
+</style>
+<div class="wall"></div>
+<div class="win" style="left:56px;top:80px;width:600px;height:470px">
+  <div class="bar"><i></i><i></i><i></i><span class="mono">#ops-report</span></div>
+  <div class="cbody">
+    <div class="msg"><b>Rina</b><span class="tstamp mono">09:41</span>
+      <p>ini rekap minggu lalu, tolong masukin ya</p>
+      <div class="shotwrap">
+        <div class="shot"><table><tr class="th"><td>Area</td><td>Target</td><td>Aktual</td><td>Gap</td></tr><tr class=""><td>Jakarta</td><td>1.240</td><td>1.198</td><td>−3,4%</td></tr><tr class=""><td>Bandung</td><td>860</td><td>902</td><td>+4,9%</td></tr><tr class=""><td>Surabaya</td><td>740</td><td>705</td><td>−4,7%</td></tr><tr class=""><td>Medan</td><td>512</td><td>548</td><td>+7,0%</td></tr></table></div>
+        <div class="marquee">
+          <i class="h tl"></i><i class="h tr"></i><i class="h bl"></i><i class="h br"></i>
+          <span class="size mono">392 × 196</span>
+        </div>
+      </div>
+    </div>
+    <div class="msg me"><b>Lo</b><p>oke, 5 menit</p></div>
+  </div>
+</div>
+
+<div class="pv" style="left:700px;top:150px;width:508px">
+  <div class="pvh"><span class="tag">PREVIEW · 5 × 4</span>
+    <span class="ptabs"><b class="act">TSV</b><b>CSV</b><b>MD</b></span></div>
+  <pre class="pvcode mono">Area&#9;Target&#9;Aktual&#9;Gap
+Jakarta&#9;1.240&#9;1.198&#9;−3,4%
+Bandung&#9;860&#9;902&#9;+4,9%
+Surabaya&#9;740&#9;705&#9;−4,7%
+Medan&#9;512&#9;548&#9;+7,0%</pre>
+  <div class="pvf"><span class="mono">↵ salin · ⇥ tempel ke Excel · esc batal</span>
+    <span class="conf mono">akurasi 100%</span></div>
+</div>
+
+<div class="hintbar mono">⌥ + drag · release to capture. No new window, no upload.</div>
+
+<style>
+.win{position:absolute;background:#191d23;border:1px solid #2a2f37;
+  border-radius:14px;overflow:hidden;box-shadow:0 26px 64px #0008}
+.bar{height:34px;display:flex;align-items:center;gap:7px;padding:0 14px;
+  border-bottom:1px solid #2a2f37;background:#20252c}
+.bar i{width:10px;height:10px;border-radius:50%;background:#3a4048}
+.bar span{margin-left:10px;font-size:11px;color:#5d646f}
+.cbody{padding:20px 22px}
+.msg{margin-bottom:20px;font-size:13px;color:#c9ced7}
+.msg b{font-weight:600;color:#e6e9ee}
+.tstamp{font-size:10px;color:#5d646f;margin-left:8px}
+.msg p{margin-top:5px;line-height:1.5}
+.msg.me p{color:#8b939f}
+.shot{margin-top:11px;background:#151a20;border:1px solid #2a2f37;border-radius:10px;
+  padding:12px;width:420px}
+.shot table{width:100%;border-collapse:collapse;font-size:11.5px}
+.shot td{padding:7px 9px;border-bottom:1px solid #232a33;color:#c2c8d0}
+.shot tr.th td{color:#8b939f;font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.shot tr:last-child td{border-bottom:none}
+.shotwrap{position:relative;width:420px}
+.shot{position:relative}
+.marquee{position:absolute;inset:-1px;border:1.5px solid #6bc9ba;
+  border-radius:11px;background:#6bc9ba0e;box-shadow:0 0 0 9999px #0b0e1228}
+.marquee .h{position:absolute;width:9px;height:9px;background:#6bc9ba;
+  border-radius:50%;border:2px solid #0e1216}
+.tl{left:-5px;top:-5px}.tr{right:-5px;top:-5px}
+.bl{left:-5px;bottom:-5px}.br{right:-5px;bottom:-5px}
+.size{position:absolute;right:0;bottom:-22px;font-size:10px;color:#6bc9ba}
+.pv{position:absolute;background:#191d23;border:1px solid #2a2f37;
+  border-radius:16px;overflow:hidden;box-shadow:0 30px 70px #000a}
+.pvh{display:flex;justify-content:space-between;align-items:center;padding:13px 16px;
+  border-bottom:1px solid #2a2f37;background:#20252c}
+.tag{font-size:10px;letter-spacing:.12em;color:#6bc9ba}
+.ptabs{display:flex;gap:4px}
+.ptabs b{font-size:10px;font-weight:500;color:#5d646f;padding:4px 9px;border-radius:7px;
+  border:1px solid transparent}
+.ptabs b.act{color:#0d1413;background:#6bc9ba;font-weight:600}
+.pvcode{font-size:11.5px;line-height:1.85;color:#cfd6de;padding:16px;white-space:pre;
+  tab-size:8}
+.pvf{display:flex;justify-content:space-between;padding:11px 16px;
+  border-top:1px solid #2a2f37;font-size:10.5px;color:#5d646f}
+.conf{color:#79c392}
+.hintbar{position:absolute;left:56px;top:588px;font-size:11.5px;color:#5d646f}
+</style>

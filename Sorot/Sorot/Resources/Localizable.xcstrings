@@ -1,5 +1,5 @@
 {
-  "sourceLanguage": "id",
+  "sourceLanguage": "en",
   "strings": {
     "menu.settings": {
       "localizations": {
@@ -372,21 +372,9 @@
     "table.rowCount": {
       "localizations": {
         "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld row"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld rows"
-                }
-              }
-            }
+          "stringUnit": {
+            "state": "translated",
+            "value": "table.rowCount"
           }
         },
         "id": {
@@ -446,7 +434,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Title case"
+            "value": "Title Case"
           }
         }
       }
@@ -526,7 +514,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Unique lines"
+            "value": "Dedupe lines"
           }
         }
       }
@@ -622,7 +610,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "URL encode"
+            "value": "Encode URL"
           }
         }
       }
@@ -638,7 +626,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "URL decode"
+            "value": "Decode URL"
           }
         }
       }
@@ -670,7 +658,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Convert units"
+            "value": "Convert unit"
           }
         }
       }

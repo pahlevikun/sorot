@@ -163,7 +163,7 @@ def preview_panel():
         "Kalimat dipendekkan satu kata. Nada tetap formal.</div></div>"
         '<div style="padding:11px 16px;border-top:1px solid {line};display:flex;'
         'justify-content:space-between;font:10.5px ui-monospace,monospace;color:#5d646f">'
-        "<span>lepas &#8997; untuk terapkan</span><span>esc batal</span></div></div>"
+        "<span>release &#8997; to apply</span><span>esc cancels</span></div></div>"
     ).format(line=LINE, acc=ACCENT)
 
 

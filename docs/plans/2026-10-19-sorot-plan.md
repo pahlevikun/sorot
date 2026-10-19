@@ -58,7 +58,8 @@ These hold for every task. A task that breaks one is wrong, not clever.
 
 ## Provenance and what must not enter this repo
 
-Every file in this repository is written for it. No external project is vendored, submoduled, or referenced as a remote.
+Every file in this repository is written for it. No external project is
+vendored, submoduled, or referenced as a remote.
 
 Rules:
 
@@ -529,8 +530,8 @@ final class RingStateTests: XCTestCase {
         var m = RingMachine()
         m.modifierDown(now: 0)
         m.pointerMoved(hit: 1, now: 0.3)
-        m.failed("gagal")
-        XCTAssertEqual(m.phase, .failed(message: "gagal"))
+        m.failed("failed")
+        XCTAssertEqual(m.phase, .failed(message: "failed"))
         XCTAssertNil(m.highlightedIndex)
     }
 
@@ -728,7 +729,7 @@ final class TextToolsTests: XCTestCase {
     }
 
     func test_stripFormattingRemovesMarkdownMarks() {
-        XCTAssertEqual(TextTools.stripFormatting("**tebal** dan `kode`"), "tebal dan kode")
+        XCTAssertEqual(TextTools.stripFormatting("**bold** and `code`"), "bold and code")
     }
 
     func test_stripFormattingKeepsPlainText() {
@@ -893,7 +894,7 @@ Eighteen instant tools now exist, all offline, all sub-millisecond, all covered 
   ```
 
 - [ ] **Step 1: Implement the tap.** Create with `CGEvent.tapCreate(tap: .cgSessionEventTap, place: .headInsertEventTap, options: .listenOnly, ...)`. Watch `.flagsChanged`, `.leftMouseDragged`, `.leftMouseUp`. Detect Option through `event.flags.contains(.maskAlternate)` plus keycode 58 in the `.flagsChanged` event, because the flags alone also change on other modifier presses. Handle `.tapDisabledByTimeout` and `.tapDisabledByUserInput` by re-enabling the tap inside the callback.
-- [ ] **Step 2: Return the nil case.** `CGEvent.tapCreate` returns nil when Accessibility is missing, and prints nothing. `start()` returns `Bool`, and `AppDelegate` shows a red menu item `Izin aksesibilitas belum aktif` that opens `x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility`.
+- [ ] **Step 2: Return the nil case.** `CGEvent.tapCreate` returns nil when Accessibility is missing, and prints nothing. `start()` returns `Bool`, and `AppDelegate` shows a red menu item from the localisation catalogue that opens `x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility`.
 - [ ] **Step 3: Manual verification.** Add temporary `os_log` on every event. In Finder, hold Option, drag a file, release. Expected order: `armed`, `dragBegan`, `disarmed`, `dragEnded`. If `dragBegan` fires before `armed`, the order of modifiers in the test was wrong, not the code.
 - [ ] **Step 4: Verify the permission flow.** Fresh run prompts once. The app appears in System Settings under Accessibility. Revoking the permission and relaunching shows the red menu item and the wheel never appears.
 - [ ] **Step 5: Commit 8** `feat: add global modifier monitor`
@@ -1298,9 +1299,9 @@ CI on a hosted runner has no TCC and no display. `SorotTests` must pass without 
   3. Badge row: CI status, latest release, licence, platform.
   4. Hero screenshot, the context ring wireframe.
   5. Three bullets of what it does, each one gesture.
-  6. `Cara pasang`, numbered. Download the DMG from Releases, drag to Applications, click `Buka` on the Gatekeeper prompt, grant Accessibility, done. Say plainly that the build is unsigned and why.
-  7. `Cara pakai`, with a five-row gesture table and one animated GIF of the core loop.
-  8. `Tool yang tersedia`, the eighteen tools in a table with context.
+  6. `Install`, numbered. Download the DMG from Releases, drag to Applications, approve the Gatekeeper prompt, grant Accessibility, done. Say plainly that the build is unsigned and why.
+  7. `How to use`, with a five-row gesture table and one animated GIF of the core loop.
+  8. `Tools`, the eighteen tools in a table with context.
   9. `Privasi`, three sentences: no network, no account, no analytics, nothing leaves the Mac.
   10. `Bangun sendiri`, build prerequisites and the three commands.
   11. `Peta jalan`, 1.1 with the AI tools and opt-in key.
@@ -1348,7 +1349,7 @@ Use the render pipeline already proven on this host: write a self-contained HTML
 - [ ] Compute `shasum -a 256`, paste the checksum into the release notes and the README install section.
 - [ ] **Run the public sweep before flipping visibility.** `git ls-files | grep -iE '\.env|secret|token|password|\.pem$|\.key$'`, `git grep -nEI '(sk-[A-Za-z0-9]{20,}|ghp_|AKIA|BEGIN PRIVATE KEY)'`, and `git log --all --format='%an <%ae>' | sort -u` to confirm the only author is Farhan. Report findings before flipping.
 - [ ] Flip the repo public: `gh repo edit pahlevikun/sorot --visibility public --accept-visibility-change-consequences`.
-- [ ] About box: description `Roda alat di kursor untuk macOS. Offline, tanpa akun.`, homepage empty, topics `macos`, `swift`, `swiftui`, `productivity`, `menu-bar`, `radial-menu`, `offline`, `ocr`, `indonesian`.
+- [ ] About box: description `A tool wheel at your cursor for macOS. Offline, no account.`, homepage empty, topics `macos`, `swift`, `swiftui`, `productivity`, `menu-bar`, `radial-menu`, `offline`, `ocr`, `indonesian`.
 - [ ] Social preview upload from `assets/social-preview.png`.
 - [ ] Enable Issues. Enable Discussions off. Disable Wiki.
 - [ ] Tag and release:
@@ -1386,7 +1387,7 @@ Use the render pipeline already proven on this host: write a self-contained HTML
 2. Select `12 inch`. Hold Option. `Ubah satuan`. Preview `30,48 cm`. Release. Applied.
 3. Select a JWT from a log. Hold Option. `Baca JWT`. Preview shows the decoded payload with `sub` and `exp` readable. Nothing was sent anywhere.
 4. Open a chat with a table. Hold Option and drag a region. Marquee snaps to the table. Preview shows TSV with `5 × 4`. Press Enter, paste into Numbers. Cells land in the right columns.
-5. Close: `Raycast minta lo hafal nama perintah. Sorot sudah tahu lo lagi lihat apa. Dan tidak ada satu byte pun yang keluar dari Mac ini.`
+5. Close: launchers ask you to remember a command name, this one already knows what you are looking at, and nothing leaves the Mac.
 
 ---
 

@@ -282,7 +282,7 @@
 			};
 			buildConfigurationList = 4C79051547C24F06B3E5E34B;
 			compatibilityVersion = "Xcode 14.0";
-			developmentRegion = id;
+			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				en,

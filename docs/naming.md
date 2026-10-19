@@ -2,13 +2,13 @@
 
 Product name: **Sorot**.
 
-Indonesian for "to shine a light on". Point at something on screen and it
+From Indonesian, "to shine a light on". Point at something on screen and it
 lights up as usable data. The tool wheel is the light, the selection is what
 gets lit.
 
 ## Why this one
 
-- A verb, not a noun. "Sorot tabelnya" is a sentence a person can say.
+- A verb, not a noun, so it works in a sentence.
 - Two syllables, five letters, no ambiguity in speech.
 - Matches the gesture. The user aims, the app illuminates.
 - No meaning collision in the macOS utility space.

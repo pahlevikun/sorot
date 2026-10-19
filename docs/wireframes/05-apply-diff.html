@@ -1,0 +1,83 @@
+<!doctype html><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1280px;height:824px;overflow:hidden}
+body{background:#12151a;font-family:-apple-system,"SF Pro Text","Inter",system-ui,sans-serif;
+      color:#e6e9ee;-webkit-font-smoothing:antialiased}
+.mono{font-family:"SF Mono",ui-monospace,"JetBrains Mono",monospace}
+.wall{position:absolute;inset:0;background:
+   radial-gradient(900px 620px at 12% 8%, #1b253033 0%, transparent 70%),
+   radial-gradient(760px 560px at 92% 92%, #21323a26 0%, transparent 70%),
+   linear-gradient(160deg,#0f1216 0%,#12151a 46%,#0e1116 100%)}
+.k{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8b939f}
+</style>
+<div class="wall"></div>
+<div class="win" style="left:96px;top:96px;width:700px;height:300px">
+  <div class="bar"><i></i><i></i><i></i><span class="mono">Balas ke Pak Budi</span></div>
+  <div class="cbody">
+    <p class="t">Selamat pagi Pak,</p>
+    <p class="t">terkait <em class="fix">analisa</em> yang kami kirim kemarin,
+    mohon dikoreksi jika ada <em class="fix2">dimana</em> bagian yang kurang tepat.</p>
+  </div>
+</div>
+
+<div class="ptr" style="left:404px;top:238px">
+  <svg width="15" height="20" viewBox="0 0 15 20"><path d="M1 1l12 8.4-5.1.9 2.9 5.6-2.2 1.1-2.8-5.7L1 16.4z"
+   fill="#fff" stroke="#0b0d10" stroke-width="1.1"/></svg>
+</div>
+
+<div class="bub" style="left:420px;top:250px">
+  <div class="bh"><span class="tag">2 koreksi</span><span class="mono src">LanguageTool lokal</span></div>
+  <div class="bl"><span class="del">analisa</span><span class="arr">→</span><span class="add">analisis</span></div>
+  <div class="bl"><span class="del">jika ada dimana</span><span class="arr">→</span><span class="add">jika ada bagian</span></div>
+  <div class="bf"><span class="mono">↵ terapkan semua</span><span class="mono">1 · 2 pilih satu</span></div>
+</div>
+
+<div class="pill" style="left:96px;top:432px">
+  <span class="dot"></span><span class="mono">Diterapkan · 2 koreksi</span>
+  <span class="mono undo">⌘Z undo 3s</span>
+</div>
+
+<div class="fail" style="left:806px;top:96px;width:400px">
+  <div class="fh">Kalau tulis-balik gagal</div>
+  <p>Electron apps and web views often refuse the Accessibility API. Do not say "failed", say what to do next.</p>
+  <div class="fbody mono">teks sudah di clipboard<br>press ⌘V di kolom</div>
+  <div class="ff">A plan B that always works. The demo never dies in front of a judge.</div>
+</div>
+
+<style>
+.win{position:absolute;background:#191d23;border:1px solid #2a2f37;
+  border-radius:14px;overflow:hidden;box-shadow:0 26px 64px #0008}
+.bar{height:34px;display:flex;align-items:center;gap:7px;padding:0 14px;
+  border-bottom:1px solid #2a2f37;background:#20252c}
+.bar i{width:10px;height:10px;border-radius:50%;background:#3a4048}
+.bar span{margin-left:10px;font-size:11px;color:#5d646f}
+.cbody{padding:28px 34px}
+.t{font-size:14.5px;line-height:1.9;color:#c9ced7;margin-bottom:14px;max-width:560px}
+em.fix{font-style:normal;color:#db8c7c;text-decoration:underline wavy #db8c7c;
+  text-underline-offset:3px}
+em.fix2{font-style:normal;background:#db8c7c14;border-radius:3px}
+.ptr{position:absolute;filter:drop-shadow(0 3px 6px #0009)}
+.bub{position:absolute;width:330px;background:#191d23;border:1px solid #2a2f37;
+  border-radius:14px;overflow:hidden;box-shadow:0 24px 60px #000a}
+.bh{display:flex;justify-content:space-between;align-items:center;padding:11px 14px;
+  border-bottom:1px solid #2a2f37;background:#20252c}
+.tag{font-size:10px;letter-spacing:.12em;color:#6bc9ba}
+.src{font-size:9.5px;color:#5d646f}
+.bl{display:flex;align-items:center;gap:8px;font-size:13px;padding:11px 14px 0}
+.del{color:#db8c7c;text-decoration:line-through;text-decoration-color:#db8c7c88}
+.add{color:#79c392}
+.arr{color:#5d646f;font-size:11px}
+.bf{display:flex;justify-content:space-between;padding:13px 14px;margin-top:9px;
+  border-top:1px solid #2a2f37;font-size:10px;color:#5d646f}
+.pill{position:absolute;display:flex;align-items:center;gap:9px;background:#1d2a2b;
+  border:1px solid #3b5c56;border-radius:999px;padding:9px 16px;font-size:11px;color:#d6e4e1}
+.dot{width:7px;height:7px;border-radius:50%;background:#79c392}
+.undo{color:#5d646f;margin-left:6px}
+.fail{position:absolute;background:#191d23;border:1px solid #2a2f37;
+  border-radius:16px;padding:20px 22px}
+.fh{font-size:13px;font-weight:600;margin-bottom:9px}
+.fail p{font-size:11.5px;line-height:1.6;color:#8b939f}
+.fbody{margin:14px 0;padding:12px;border-radius:10px;background:#20252c;
+  border:1px solid #2a2f37;font-size:11px;color:#cfd6de;line-height:1.7}
+.ff{font-size:11px;line-height:1.6;color:#5d646f}
+</style>
