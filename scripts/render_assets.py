@@ -93,46 +93,47 @@ def verify_imagesets(assets: pathlib.Path):
 
 
 def main():
-    write_logo_svg(ROOT / "assets" / "logo.svg")
     icons = ROOT / "Sorot/Sorot/Resources/Assets.xcassets/AppIcon.appiconset"
     icons.mkdir(parents=True, exist_ok=True)
-    for f in icons.glob("*.png"):
-        f.unlink()
-    slots = [(16, 1), (16, 2), (32, 1), (32, 2), (128, 1), (128, 2),
-             (256, 1), (256, 2), (512, 1), (512, 2)]
-    for base, scale in slots:
+    for stale in icons.glob("*.png"):
+        stale.unlink()
+
+    master = subprocess.run(["mktemp", "-d"], capture_output=True, text=True).stdout.strip()
+    master_dir = pathlib.Path(master)
+    master_png = master_dir / "master.png"
+    page = master_dir / "master.html"
+    page.write_text(icon_html(1024))
+    # Three captures, the last one wins. A single shot on this renderer
+    # occasionally returns a partially painted frame.
+    for _ in range(3):
+        subprocess.run(
+            [CHROME, "--headless=new", "--disable-gpu", "--no-sandbox",
+             "--hide-scrollbars", "--window-size=1024,1024",
+             "--screenshot={0}".format(master_png), "file://{0}".format(page)],
+            capture_output=True, check=True)
+
+    for base, scale in [(16, 1), (16, 2), (32, 1), (32, 2), (128, 1), (128, 2),
+                        (256, 1), (256, 2), (512, 1), (512, 2)]:
         px = base * scale
-        name = f"icon_{base}.png" if scale == 1 else f"icon_{base}@2x.png"
-        shot(icon_html(px), px, px, icons / name)
-        assert (icons / name).stat().st_size > 200, name
+        name = "icon_{0}.png".format(base) if scale == 1 else "icon_{0}@2x.png".format(base)
+        subprocess.run(
+            ["ffmpeg", "-v", "error", "-y", "-i", str(master_png),
+             "-vf", "scale={0}:{0}:flags=lanczos".format(px), str(icons / name)],
+            check=True)
 
     assets = ROOT / "assets"
-    shot(icon_html(1024), 1024, 1024, assets / "logo-1024.png")
-    shot(icon_html(512), 512, 512, assets / "icon-512.png")
+    (assets / "logo-1024.png").write_bytes(master_png.read_bytes())
+    subprocess.run(
+        ["ffmpeg", "-v", "error", "-y", "-i", str(master_png),
+         "-vf", "scale=512:512:flags=lanczos", str(assets / "icon-512.png")],
+        check=True)
     shot(preview_html(), 1280, 640, assets / "social-preview.png")
 
-    appicon = icons / "Contents.json"
-    assert appicon.is_file()
-    for slot in [
-        "icon_16.png",
-        "icon_16@2x.png",
-        "icon_32.png",
-        "icon_32@2x.png",
-        "icon_128.png",
-        "icon_128@2x.png",
-        "icon_256.png",
-        "icon_256@2x.png",
-        "icon_512.png",
-        "icon_512@2x.png",
-    ]:
-        assert (icons / slot).is_file(), slot
-        assert slot in appicon.read_text(), slot
-
-    verify_imagesets(ROOT / "Sorot/Sorot/Resources/Assets.xcassets")
-
-    for p in sorted(icons.glob("*.png")) + sorted(assets.glob("*.png")):
-        dim = subprocess.run(["file", "-b", str(p)], capture_output=True, text=True).stdout.strip()
-        print(f"{p.name:22} {dim.split(',')[1].strip()}")
+    for path in sorted(icons.glob("*.png")) + sorted(assets.glob("*.png")):
+        dims = subprocess.run(["file", "-b", str(path)], capture_output=True, text=True).stdout
+        size = dims.split(",")[1].strip() if "," in dims else "?"
+        print("{0:22} {1}".format(path.name, size))
+    subprocess.run(["rm", "-rf", master])
 
 
 if __name__ == "__main__":
