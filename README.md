@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/logo.svg" width="112" alt="Sorot">
+  <img src="assets/logo-animated.svg" alt="sorot — text tools at the Mac cursor" width="100%">
 </p>
 
 <h1 align="center">Sorot</h1>
