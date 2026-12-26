@@ -1,0 +1,23 @@
+{
+  "product": "Sorot",
+  "id": "sorot",
+  "selection": "A",
+  "tagline": "Text tools at your cursor",
+  "workflow": [
+    "Select",
+    "Transform",
+    "Paste"
+  ],
+  "colors": [
+    "#cfef7b",
+    "#77b438",
+    "#344d2a",
+    "#f9fcea"
+  ],
+  "font": "Lekuk",
+  "tier": "Full",
+  "darkIconColors": [
+    "#35432a",
+    "#1b2b25"
+  ]
+}
